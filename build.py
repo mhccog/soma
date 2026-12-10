@@ -51,7 +51,7 @@ def parse_backbone(path):
             fields[fl.group(1).strip().lower()] = fl.group(2).strip()
         short = re.split(r" \(", title_clean)[0]
         mods.append(dict(num=num, title=title_clean, short=short, file=fm.group(1) if fm else None,
-                         written=written, fields=fields))
+                         written=written, fields=fields, body=body))
     # guide = everything except the modules section
     guide = re.split(r"^## 4\. ", text, flags=re.M)
     before = guide[0]
@@ -100,7 +100,8 @@ def render_body(body):
             continue
         buf.append(b)
     flush()
-    return "\n".join(out)
+    h = "\n".join(out)
+    return re.sub(r"<table>", '<div class="tbl"><table>', h).replace("</table>", "</table></div>")
 
 def parse_table(body):
     rows = [r for r in body.splitlines() if r.strip().startswith("|")]
@@ -284,7 +285,16 @@ def home_page(mods, base):
     return layout("Soma · the science behind reading people", body, base, "", "A mobile-first, offline-ready curriculum on the brain, senses and movement behind reading people. Quizzes, spaced review and honest source ratings.", body_cls="home")
 
 def guide_page(guide_md, base):
+    map_html = ""
+    mp = os.path.join(HERE, "src", "map-12.svg")
+    if "<!-- MAP12 -->" in guide_md and os.path.exists(mp):
+        svg = open(mp, encoding="utf-8").read()
+        map_html = ('<figure class="mapfig"><figcaption class="mapcap"><b>The 12-module map</b><span>Four layers, in learning order. Tap a module to open it.</span></figcaption>'
+                    + svg + '</figure>')
+        guide_md = guide_md.replace("<!-- MAP12 -->", "MAPTWELVEPLACEHOLDER")
     h = md(guide_md)
+    if map_html:
+        h = h.replace("<p>MAPTWELVEPLACEHOLDER</p>", map_html).replace("MAPTWELVEPLACEHOLDER", map_html)
     h = re.sub(r"<table>", '<div class="tbl"><table>', h).replace("</table>", "</table></div>")
     h = link_out(h)
     # lead-in
@@ -302,10 +312,23 @@ def soon_page(m, mods, base):
 <h1>{esc(m['short'])}</h1><p class="goal">{md(f.get('goal',''), True)}</p></div></section>
 <div class="wrap prose"><div class="outline"><h2>What's planned</h2><ul class="topics">{topics}</ul>
 <h3>Connects to</h3><p>{li('connects to')}</p>
-<h3>Candidate sources (found, not yet read or rated)</h3><p>{md(f.get('candidate sources','To be chosen when the module is written.'), True)}</p>
-<h3>Reviews</h3><p>Day 1 · 3 · 7 · 21 once the module is written.</p></div>
+{"" if "#### Candidate sources" in m.get("body","") else "<h3>Candidate sources</h3><p>" + md(f.get('candidate sources','To be chosen when the module is written.'), True) + "</p>"}
+{merged_outline(m)}<h3>Reviews</h3><p>Day 1 · 3 · 7 · 21 once the module is written.</p></div>
 {pager(mods, num)}</div></main>"""
     return layout(f"Module {num}: {m['short']} · Soma", body, base, f"module-{num}.html", m["fields"].get("goal", ""), num=num, body_cls="module soonp")
+
+def merged_outline(m):
+    """Render extra '#### Heading' sub-blocks inside a backbone module outline (coming-soon pages)."""
+    body = m.get("body", "")
+    parts = re.split(r"^#### (.+?)\s*$", body, flags=re.M)
+    out = []
+    for i in range(1, len(parts), 2):
+        title = parts[i].strip()
+        content = parts[i + 1].strip()
+        if not content:
+            continue
+        out.append(f'<h3>{esc(title)}</h3><div class="xo">' + link_out(md(content)) + "</div>")
+    return "".join(out)
 
 def pager(mods, num):
     i = [m["num"] for m in mods].index(num)
