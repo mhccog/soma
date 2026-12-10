@@ -99,4 +99,53 @@ NERVOUS = """
 </figure>
 """
 
-DIAGRAMS = {"01": NERVOUS, "02": BRAIN}
+BRAINSTEM = """
+<figure class="diagram" aria-labelledby="dg-bs">
+<svg viewBox="0 0 380 466" role="img" aria-label="Schematic side view of the brainstem in three parts, midbrain, pons and medulla, with markers for the superior colliculus, the periaqueductal grey, the reticular formation and the pre-Bötzinger complex. Below, two columns compare what the sympathetic and parasympathetic branches tend to do to pupils, heart, breathing, sweat, skin and digestion.">
+ <defs>
+  <linearGradient id="gbs1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(330 80% 58%)"/><stop offset="1" stop-color="hsl(10 85% 60%)"/></linearGradient>
+  <linearGradient id="gbs2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(262 75% 62%)"/><stop offset="1" stop-color="hsl(290 70% 60%)"/></linearGradient>
+  <linearGradient id="gbs3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(200 80% 55%)"/><stop offset="1" stop-color="hsl(180 70% 48%)"/></linearGradient>
+ </defs>
+ <text x="190" y="18" text-anchor="middle" class="hd">THE BRAINSTEM · side view, front to the left</text>
+ <!-- brainstem segments -->
+ <path d="M150 34C176 28 206 30 222 40C232 48 232 70 224 80L152 80C144 70 142 44 150 34Z" fill="url(#gbs1)" stroke="var(--ink)" stroke-opacity=".45" stroke-width="1.5"/>
+ <path d="M150 84C130 92 126 122 146 132L226 132C240 122 238 92 224 84Z" fill="url(#gbs2)" stroke="var(--ink)" stroke-opacity=".45" stroke-width="1.5"/>
+ <path d="M152 136L224 136C226 160 216 186 206 206L168 206C158 186 150 160 152 136Z" fill="url(#gbs3)" stroke="var(--ink)" stroke-opacity=".45" stroke-width="1.5"/>
+ <path d="M172 206H204V232H172Z" fill="var(--lobe-s)" opacity=".8"/>
+ <text x="188" y="60" text-anchor="middle" class="seg">Midbrain</text>
+ <text x="186" y="112" text-anchor="middle" class="seg">Pons</text>
+ <text x="187" y="172" text-anchor="middle" class="seg">Medulla</text>
+ <!-- markers -->
+ <circle cx="214" cy="46" r="5" fill="#fff" fill-opacity=".9"/>
+ <circle cx="196" cy="52" r="5" fill="#ffe08a"/>
+ <circle cx="222" cy="110" r="5" fill="#fff" fill-opacity=".9"/>
+ <circle cx="190" cy="170" r="5" fill="#fff" fill-opacity=".9"/>
+ <!-- labels left -->
+ <g class="lbl">
+  <path d="M196 52L118 46H96"/><text x="4" y="42">Periaqueductal grey</text><text x="4" y="56" class="sub">defensive responses, freezing</text>
+  <path d="M214 46L262 40H284"/><text x="376" y="36" text-anchor="end">Superior colliculus</text><text x="376" y="50" text-anchor="end" class="sub">turns eyes and head</text>
+  <path d="M222 110L262 104H284"/><text x="376" y="100" text-anchor="end">Reticular formation</text><text x="376" y="114" text-anchor="end" class="sub">arousal, wakefulness</text>
+  <path d="M190 170L118 176H96"/><text x="4" y="172">Pre-Bötzinger complex</text><text x="4" y="186" class="sub">helps set breathing rhythm</text>
+  <path d="M188 226H262"/><text x="266" y="230" class="c">Spinal cord</text>
+ </g>
+ <!-- autonomic columns -->
+ <text x="190" y="262" text-anchor="middle" class="hd">TWO AUTONOMIC BRANCHES · partners, not a switch</text>
+ <rect x="8" y="274" width="178" height="184" rx="16" fill="var(--a4)" fill-opacity=".10" stroke="var(--a4)" stroke-opacity=".6" stroke-width="1.5"/>
+ <rect x="194" y="274" width="178" height="184" rx="16" fill="var(--a1)" fill-opacity=".10" stroke="var(--a1)" stroke-opacity=".6" stroke-width="1.5"/>
+ <text x="97" y="298" text-anchor="middle" class="colh a">SYMPATHETIC</text>
+ <text x="283" y="298" text-anchor="middle" class="colh t">PARASYMPATHETIC</text>
+ <text x="97" y="314" text-anchor="middle" class="colsub">mobilise · effort</text>
+ <text x="283" y="314" text-anchor="middle" class="colsub">settle · recover (vagus)</text>
+ <g class="row">
+  <text x="20" y="338">Pupils widen</text><text x="206" y="338">Pupils narrow</text>
+  <text x="20" y="360">Heart speeds up</text><text x="206" y="360">Heart slows down</text>
+  <text x="20" y="382">Breathing faster</text><text x="206" y="382">Breathing slower</text>
+  <text x="20" y="404">Sweat on palms</text><text x="206" y="404">Saliva, digestion up</text>
+  <text x="20" y="426">Blood to muscles</text><text x="206" y="426">Rest and repair</text>
+ </g>
+</svg>
+<figcaption id="dg-bs">A schematic, not an anatomy chart. Marker positions are approximate. The two columns list <b>typical</b> effects. The branches can act together, or one can change while the other stays put.</figcaption>
+</figure>"""
+
+DIAGRAMS = {"01": NERVOUS, "02": BRAIN, "03": BRAINSTEM}
