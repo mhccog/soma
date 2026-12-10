@@ -34,10 +34,9 @@ BRAIN = """
  </defs>
  <g clip-path="url(#cer)">
   <rect x="0" y="0" width="380" height="290" fill="var(--lobe-f)"/>
-  <path d="M158 0C158 60 150 110 168 130L200 130L200 0Z M0 0" fill="none"/>
-  <path d="M150 20C170 60 168 110 176 138L300 138L300 0Z" fill="var(--lobe-p)"/>
-  <path d="M250 20C258 70 250 120 270 150L380 150L380 0L250 0Z" fill="var(--lobe-o)"/>
-  <path d="M0 150C60 130 120 138 176 138C200 140 240 150 270 150L270 290L0 290Z" fill="var(--lobe-t)"/>
+  <path d="M172 20C178 70 172 120 180 170L264 170L264 20Z" fill="var(--lobe-p)"/>
+  <path d="M264 20C270 80 264 140 268 200L380 200L380 20Z" fill="var(--lobe-o)"/>
+  <path d="M70 200C84 170 104 150 140 148C190 144 240 150 268 168L268 200Z" fill="var(--lobe-t)"/>
  </g>
  <path d="M58 150C40 100 80 42 160 40C240 36 312 70 314 132C316 172 292 192 262 194L122 198C90 198 70 182 58 150Z" fill="none" stroke="var(--ink)" stroke-opacity=".55" stroke-width="2"/>
  <path class="fold" d="M120 70C140 90 128 108 150 120M200 60C210 80 232 84 236 108M95 130C112 138 118 124 136 132M250 96C262 108 280 104 290 122M180 150C190 160 212 160 224 150" fill="none" stroke="var(--ink)" stroke-opacity=".28" stroke-width="2" stroke-linecap="round"/>
@@ -45,12 +44,12 @@ BRAIN = """
  <ellipse cx="282" cy="214" rx="48" ry="27" fill="var(--lobe-c)" stroke="var(--ink)" stroke-opacity=".5" stroke-width="2"/>
  <path d="M246 214h72M250 206h64M254 222h60" stroke="var(--ink)" stroke-opacity=".25" stroke-width="2" stroke-linecap="round"/>
  <g class="lbl">
-  <path d="M110 80H40"/><text x="4" y="76">Frontal</text><text x="4" y="92" class="sub">plan, decide</text>
-  <path d="M230 62V30H290"/><text x="294" y="34">Parietal</text><text x="294" y="50" class="sub">body map, space</text>
-  <path d="M296 112H330"/><text x="300" y="104" dx="32">Occipital</text><text x="332" y="126" class="sub">vision</text>
-  <path d="M150 170L90 224"/><text x="20" y="244">Temporal</text><text x="20" y="260" class="sub">hearing, memory, faces</text>
-  <path d="M320 220H356"/><text x="318" y="262" class="c">Cerebellum</text>
-  <path d="M236 250H270"/><text x="252" y="282" class="c">Brainstem</text>
+  <path d="M112 90H66"/><text x="4" y="86">Frontal</text><text x="4" y="102" class="sub">plan, act</text>
+  <path d="M220 52V26H262"/><text x="266" y="30">Parietal</text><text x="266" y="46" class="sub">body map, space</text>
+  <path d="M300 96H322"/><text x="266" y="118" dx="64">Occipital</text><text x="330" y="134" class="sub">vision</text>
+  <path d="M150 170L96 226"/><text x="6" y="244">Temporal</text><text x="6" y="260" class="sub">hearing, memory, faces</text>
+  <path d="M300 238V252"/><text x="256" y="268" class="c">Cerebellum</text>
+  <path d="M226 252H250"/><text x="186" y="280" class="c">Brainstem</text>
  </g>
 </svg>
 <figcaption id="dg-brain">Side view, front of the brain on the left. Regions work as <b>networks</b>, not single-purpose boxes: the labels are headlines, not job descriptions.</figcaption>

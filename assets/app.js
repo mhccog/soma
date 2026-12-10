@@ -96,7 +96,7 @@
   if (main) {
     var num = main.dataset.num, st0 = load(), m0 = mod(st0, num);
     /* quiz */
-    var qs = $$(".q");
+    var qs = $$(".q[data-q]");
     function score() {
       var had = qs.filter(function (q) { return q.classList.contains("had"); }).length;
       var seen = qs.filter(function (q) { return q.classList.contains("had") || q.classList.contains("missed"); }).length;
