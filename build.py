@@ -232,14 +232,14 @@ def style_vars(num):
 def layout(title, body, base, page="", desc="", extra_head="", body_cls="", num=None):
     st = f' style="{style_vars(num)}"' if num else ""
     return f"""<!doctype html>
-<html lang="en-GB" data-theme="auto">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc or 'Soma: the science of the body and mind behind reading people.')}">
-<meta name="theme-color" content="#0b0f1e" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f5f4fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#F5F5F7">
+<meta name="color-scheme" content="light only">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Soma">
@@ -251,7 +251,6 @@ def layout(title, body, base, page="", desc="", extra_head="", body_cls="", num=
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc or 'The science of the body and mind behind reading people.')}">
 <meta property="og:image" content="{BASE}assets/og.png">
-<script>try{{var t=localStorage.getItem('soma.theme');if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 <link rel="stylesheet" href="assets/style.css?v={{{{V}}}}">
 {extra_head}
 </head>
@@ -264,15 +263,14 @@ def layout(title, body, base, page="", desc="", extra_head="", body_cls="", num=
 <script src="assets/listen.js?v={{{{V}}}}" defer></script>
 </body></html>"""
 
-MARK = '<svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><defs><linearGradient id="mk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3de0c0"/><stop offset=".55" stop-color="#8b7bff"/><stop offset="1" stop-color="#ff5fa2"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="#0b0f1e"/><path d="M22 9.5C19 6.5 11 7 10.5 12S20 16.5 21.5 21 13.5 27 10 23" fill="none" stroke="url(#mk)" stroke-width="2.6" stroke-linecap="round"/><circle cx="22" cy="9.5" r="2.4" fill="#3de0c0"/><circle cx="10" cy="23" r="2.4" fill="#ff5fa2"/></svg>'
+MARK = '<svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><defs><linearGradient id="mk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2DD4BF"/><stop offset="1" stop-color="#0F766E"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="#F0FDFA" stroke="rgba(13,148,136,.25)"/><path d="M22 9.5C19 6.5 11 7 10.5 12S20 16.5 21.5 21 13.5 27 10 23" fill="none" stroke="url(#mk)" stroke-width="2.6" stroke-linecap="round"/><circle cx="22" cy="9.5" r="2.4" fill="#0D9488"/><circle cx="10" cy="23" r="2.4" fill="#0F766E"/></svg>'
 
 def topbar(active="", back=None):
     b = f'<a class="back" href="{back[0]}" aria-label="Back">←<span>{esc(back[1])}</span></a>' if back else \
         f'<a class="brand" href="./"><span class="mark">{MARK}</span><b>Soma</b></a>'
     return f"""<header class="top"><div class="wrap row">{b}
 <nav class="nav"><a href="./"{' class="on"' if active=='home' else ''}>Modules</a><a href="guide.html"{' class="on"' if active=='guide' else ''}>Guide</a>
-<button id="listenBtn" class="theme lsn-open" type="button" aria-label="Listen to this page" title="Listen"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg><span>Listen</span></button>
-<button id="themeBtn" class="theme" type="button" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></button></nav></div></header>"""
+<button id="listenBtn" class="theme lsn-open" type="button" aria-label="Listen to this page" title="Listen"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg><span>Listen</span></button></nav></div></header>"""
 
 def module_card(m, i):
     num = m["num"]

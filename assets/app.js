@@ -15,16 +15,6 @@
   function today() { return parse(iso(new Date())); }
   var fmt = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short" });
 
-  /* theme */
-  var root = document.documentElement;
-  var tb = $("#themeBtn");
-  if (tb) tb.addEventListener("click", function () {
-    var dark = root.dataset.theme === "dark" || (root.dataset.theme === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
-    var next = dark ? "light" : "dark";
-    root.dataset.theme = next;
-    try { localStorage.setItem("soma.theme", next); } catch (e) {}
-  });
-
   /* reading progress bar */
   var bar = $(".progress-top i");
   function onScroll() {
