@@ -80,6 +80,20 @@ def render_body(body):
             buf.clear()
     for b in blocks:
         bs = b.strip()
+        if bs.startswith(">") and re.match(r">\s*\*\*Say it better", bs):
+            flush()
+            lines = [re.sub(r"^>\s?", "", l).strip() for l in bs.splitlines()]
+            lines = [l for l in lines if l and not re.match(r"\*\*Say it better\*\*$", l)]
+            rows = []
+            for l in lines:
+                mm = re.match(r"\*\*(Quick version|Clearer version|Why):\*\*\s*(.*)", l)
+                if mm:
+                    cls = {"Quick version": "sib-q", "Clearer version": "sib-c", "Why": "sib-w"}[mm.group(1)]
+                    rows.append(f'<div class="sib-row {cls}"><span class="sib-l">{mm.group(1)}</span><span class="sib-t">{cites(md(mm.group(2), True))}</span></div>')
+                else:
+                    rows.append(f'<div class="sib-row"><span class="sib-t">{cites(md(l, True))}</span></div>')
+            out.append('<aside class="sib"><div class="sib-tag"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5.1A8 8 0 1 1 21 12z"/></svg>Say it better</div>' + "".join(rows) + "</aside>")
+            continue
         if bs.startswith(">") and re.match(r">\s*\*\*What this means", bs):
             flush()
             inner = re.sub(r"^>\s?", "", bs, flags=re.M)
@@ -90,11 +104,15 @@ def render_body(body):
         fl = None
         for em, (cls, label) in FLAGS.items():
             if bs.startswith(em):
-                fl = (em, cls, label); break
+                fl = (em, cls, label, ""); break
+            if bs.startswith(">") and re.match(r">\s*" + re.escape(em), bs):
+                fl = (em, cls, label, ">"); break
         if fl:
             flush()
+            if fl[3]:
+                bs = "\n".join(re.sub(r"^>\s?", "", l) for l in bs.splitlines()).strip()
             rest = bs[len(fl[0]):].strip()
-            rest = re.sub(r"^\*\*(?:MYTH|CONTESTED|UNTESTED|SOLID|REPLICATION)[^*:]*:\s*", "**", rest)
+            rest = re.sub(r"^\*\*(?:MYTH|CONTESTED|UNTESTED|SOLID|REPLICATION|Unsupported|Oversimplified)[^*:]*:\s*", "**", rest)
             rest = re.sub(r"^\*\*\*\*\s*", "", rest)
             out.append(f'<aside class="flag flag-{fl[1]}"><div class="flag-tag"><span class="dot"></span>{fl[2]}</div>' + cites(md(rest)) + "</aside>")
             continue
@@ -177,16 +195,34 @@ def build_module(mod, src_dir):
     goal = (re.search(r"\*\*Goal:\*\*\s*(.+)", mh) or [None, ""])[1].strip()
     time = (re.search(r"\*\*Time:\*\*\s*([^·\n]+)", mh) or [None, "25–35 min"])[1].strip()
     connects = (re.search(r"\*\*Connects to:\*\*\s*(.+)", mh) or [None, ""])[1].strip()
-    chunks, quiz_q, quiz_a, rev, srcs, sixty = [], "", "", "", "", ""
+    chunks, quiz_q, quiz_a, rev, srcs, sixty, words = [], "", "", "", "", "", ""
     for t, b in secs:
-        if t.lower().startswith("the 60-second"): sixty = b
+        if t.lower().startswith("words to own"): words = b
+        elif t.lower().startswith("the 60-second"): sixty = b
         elif re.match(r"\d+\.", t): chunks.append((t, b))
         elif t.lower().startswith("self-quiz"): quiz_q = b
         elif t.lower().startswith("answers"): quiz_a = b
         elif t.lower().startswith("spaced-review"): rev = b
         elif t.lower().startswith("sources"): srcs = b
     return dict(title=title, goal=goal, time=time, connects=connects, chunks=chunks, quiz_q=quiz_q, quiz_a=quiz_a,
-                reviews=rev, sources=srcs, sixty=sixty)
+                reviews=rev, sources=srcs, sixty=sixty, words=words)
+
+def build_words(body):
+    if not body.strip():
+        return ""
+    items = []
+    for ln in body.splitlines():
+        mm = re.match(r"^\s*[-*]\s+\*\*(.+?):\*\*\s*(.*)", ln)
+        if not mm:
+            continue
+        term, rest = mm.group(1), mm.group(2)
+        sm = re.search(r"\*Say it:\*\s*(.*)$", rest)
+        meaning = rest[:sm.start()].strip() if sm else rest
+        say = sm.group(1).strip() if sm else ""
+        items.append(f'<li class="wd"><b class="wd-t">{md(term, True)}</b><span class="wd-m">{cites(md(meaning, True))}</span>'
+                     + (f'<span class="wd-s"><i>Say it:</i> {cites(md(say, True))}</span>' if say else "") + "</li>")
+    return ('<section class="words reveal-in" id="words"><h2><span class="cn w">Aa</span>Words to own</h2>'
+            '<p class="small">Key terms in plain words, each with a sentence you could say out loud.</p><ul class="wds">' + "".join(items) + "</ul></section>")
 
 # ---------------------------------------------------------------- templates
 def style_vars(num):
@@ -225,6 +261,7 @@ def layout(title, body, base, page="", desc="", extra_head="", body_cls="", num=
 <footer class="foot"><div class="wrap"><p><b>Soma</b> · the science behind reading people. Built from plain-text notes; sources rated High / Medium / Low. Not medical advice.</p>
 <p class="small">Sister sites: <a href="https://mhccog.github.io/read-the-room/" target="_blank" rel="noopener">Read the Room</a> · <a href="https://mhccog.github.io/read-anyone/" target="_blank" rel="noopener">Read Anyone</a> · <a href="https://mhccog.github.io/behavior-ops/" target="_blank" rel="noopener">Read &amp; Connect</a> · Build {{{{BUILD}}}}</p></div></footer>
 <script src="assets/app.js?v={{{{V}}}}" defer></script>
+<script src="assets/listen.js?v={{{{V}}}}" defer></script>
 </body></html>"""
 
 MARK = '<svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><defs><linearGradient id="mk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3de0c0"/><stop offset=".55" stop-color="#8b7bff"/><stop offset="1" stop-color="#ff5fa2"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="#0b0f1e"/><path d="M22 9.5C19 6.5 11 7 10.5 12S20 16.5 21.5 21 13.5 27 10 23" fill="none" stroke="url(#mk)" stroke-width="2.6" stroke-linecap="round"/><circle cx="22" cy="9.5" r="2.4" fill="#3de0c0"/><circle cx="10" cy="23" r="2.4" fill="#ff5fa2"/></svg>'
@@ -234,6 +271,7 @@ def topbar(active="", back=None):
         f'<a class="brand" href="./"><span class="mark">{MARK}</span><b>Soma</b></a>'
     return f"""<header class="top"><div class="wrap row">{b}
 <nav class="nav"><a href="./"{' class="on"' if active=='home' else ''}>Modules</a><a href="guide.html"{' class="on"' if active=='guide' else ''}>Guide</a>
+<button id="listenBtn" class="theme lsn-open" type="button" aria-label="Listen to this page" title="Listen"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg><span>Listen</span></button>
 <button id="themeBtn" class="theme" type="button" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></button></nav></div></header>"""
 
 def module_card(m, i):
@@ -263,7 +301,8 @@ def home_page(mods, base):
 <section class="hero"><div class="hero-bg">{HERO_SVG}</div><div class="wrap">
 <p class="eyebrow">Soma · the science behind reading people</p>
 <h1 class="grab"><span>Notice.</span></h1>
-<p class="lede">People show you their body's state, not their thoughts. Learn the machinery (brain, nerves, senses, movement) and you'll read <em>less</em> into each cue and <em>better</em> into the pattern.</p>
+<p class="lede">People show you their body's state, not their thoughts. Learn the machinery: brain, nerves, senses, movement. Then you'll read <em>less</em> into each cue, and <em>better</em> into the pattern.</p>
+<p class="listen-hint"><button class="lh-btn" type="button" data-lsn-start><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>Listen to this page</button><span>Any page, any time. Pick a voice and a speed. Works offline.</span></p>
 <p class="notice-first" id="noticeFirst"><b>Notice first</b><span></span></p>
 <div class="cta"><a class="btn primary" id="continueBtn" href="module-{first}.html">Start module {first}</a><a class="btn ghost" href="guide.html">How it works</a></div>
 <ul class="stats"><li><b>{len(mods)}</b> modules</li><li><b>25–35</b> min each</li><li><b>4</b> spaced reviews</li><li><b>3</b> source ratings</li></ul>
@@ -358,8 +397,9 @@ def module_page(m, mods, base, src_dir):
 <section class="sixty reveal-in"><h2>The 60-second version</h2>{sixty}</section>
 {DIAGRAMS.get(num, '')}
 <details class="connects"><summary>Connects to</summary><ul class="cl">{conn_html}</ul></details>
-<nav class="chunknav" aria-label="Sections"><span>Jump</span>{nav_chunks}<a href="#quiz">Quiz</a><a href="#reviews">Reviews</a><a href="#sources">Sources</a></nav>
+<nav class="chunknav" aria-label="Sections"><span>Jump</span>{nav_chunks}{"" if not d['words'] else '<a href="#words" title="Words to own">W</a>'}<a href="#quiz">Quiz</a><a href="#reviews">Reviews</a><a href="#sources">Sources</a></nav>
 {''.join(chunks)}
+{build_words(d['words'])}
 <section class="quizbox reveal-in" id="quiz"><h2><span class="cn q">?</span>Self-quiz</h2>{build_quiz(d['quiz_q'], d['quiz_a'])}</section>
 <section class="finish reveal-in" id="reviews"><h2><span class="cn r">↻</span>Spaced review</h2>
 <div class="fin-box"><p class="small">Tap when you've finished the module. Soma works out your day 1 / 3 / 7 / 21 review dates and keeps them on this device.</p>
@@ -395,7 +435,7 @@ def main():
     open(vfile, "w").write(str(n))
     h = hashlib.sha1()
     for k in sorted(pages): h.update(pages[k].encode())
-    for fn in ("style.css", "app.js", "icon.svg"):
+    for fn in ("style.css", "app.js", "listen.js", "icon.svg"):
         h.update(open(os.path.join(HERE, "assets", fn), "rb").read())
     v = f"{n}-{h.hexdigest()[:7]}"
     build = datetime.date.today().isoformat() + f" (v{n})"
@@ -403,7 +443,7 @@ def main():
         write(k, s.replace("{{V}}", v).replace("{{BUILD}}", build))
     mods_json = [dict(num=m["num"], title=m["short"], written=m["written"]) for m in mods]
     write("assets/modules.json", json.dumps(mods_json))
-    precache = ["./", "index.html", "guide.html", "manifest.webmanifest", "assets/style.css?v=" + v, "assets/app.js?v=" + v,
+    precache = ["./", "index.html", "guide.html", "manifest.webmanifest", "assets/style.css?v=" + v, "assets/app.js?v=" + v, "assets/listen.js?v=" + v,
                 "assets/icon.svg", "assets/icon-192.png", "assets/icon-512.png", "assets/apple-touch-icon.png", "assets/modules.json"] + \
                [f"module-{m['num']}.html" for m in mods]
     sw = open(os.path.join(HERE, "src", "sw.template.js")).read().replace("__CACHE__", f"soma-v{v}").replace("__ASSETS__", json.dumps(precache))
