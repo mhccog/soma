@@ -148,4 +148,47 @@ BRAINSTEM = """
 <figcaption id="dg-bs">A schematic, not an anatomy chart. Marker positions are approximate. The two columns list <b>typical</b> effects. The branches can act together, or one can change while the other stays put.</figcaption>
 </figure>"""
 
-DIAGRAMS = {"01": NERVOUS, "02": BRAIN, "03": BRAINSTEM}
+
+SPINAL = """
+<figure class="diagram" aria-labelledby="dg-sp">
+<svg viewBox="0 0 380 420" role="img" aria-label="Schematic cross-section of the spinal cord showing outer white matter tracts, inner grey matter butterfly, dorsal sensory root entering at the back, and ventral motor root leaving at the front, followed by a three-row comparison of reaction speeds: spinal reflex, brainstem startle, and conscious choice.">
+ <defs>
+  <linearGradient id="gsp1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(200 78% 54%)"/><stop offset="1" stop-color="hsl(172 72% 46%)"/></linearGradient>
+  <linearGradient id="gsp2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(32 90% 56%)"/><stop offset="1" stop-color="hsl(12 85% 58%)"/></linearGradient>
+ </defs>
+ <text x="190" y="18" text-anchor="middle" class="hd">SPINAL CORD CROSS-SECTION · two-way traffic + local loop</text>
+ <!-- white matter oval -->
+ <ellipse cx="190" cy="116" rx="84" ry="60" fill="var(--a1)" fill-opacity=".14" stroke="var(--ink)" stroke-opacity=".45" stroke-width="1.5"/>
+ <!-- grey matter butterfly -->
+ <path d="M160 80C172 80 176 102 190 102C204 102 208 80 220 80C230 80 232 98 220 112C234 128 230 150 216 150C204 150 202 130 190 130C178 130 176 150 164 150C150 150 146 128 160 112C148 98 150 80 160 80Z" fill="url(#gsp1)" stroke="var(--ink)" stroke-opacity=".45" stroke-width="1.5"/>
+ <!-- central canal -->
+ <circle cx="190" cy="116" r="4" fill="#fff" fill-opacity=".9"/>
+ <!-- reflex loop arc on right side -->
+ <path d="M294 82C266 78 242 84 222 92" fill="none" stroke="hsl(32 90% 52%)" stroke-width="2.5" stroke-linecap="round"/>
+ <path d="M222 140C244 148 268 154 294 148" fill="none" stroke="hsl(262 75% 58%)" stroke-width="2.5" stroke-linecap="round"/>
+ <path d="M220 96C228 110 228 124 220 136" fill="none" stroke="hsl(340 80% 56%)" stroke-width="2.2" stroke-dasharray="3 3"/>
+ <!-- labels -->
+ <g class="lbl">
+  <path d="M132 76H96"/><text x="4" y="72">White matter</text><text x="4" y="86" class="sub">tracts up &amp; down</text>
+  <path d="M168 116H96"/><text x="4" y="114">Grey matter</text><text x="4" y="128" class="sub">local processing</text>
+  <text x="376" y="76" text-anchor="end">Dorsal root (in)</text><text x="376" y="90" text-anchor="end" class="sub">touch, pain, position</text>
+  <text x="376" y="146" text-anchor="end">Ventral root (out)</text><text x="376" y="160" text-anchor="end" class="sub">muscle commands</text>
+ </g>
+ <!-- speed comparison -->
+ <text x="190" y="216" text-anchor="middle" class="hd">THREE SPEEDS OF REACTION · why fast loops beat words</text>
+ <rect x="12" y="232" width="356" height="50" rx="12" fill="var(--a1)" fill-opacity=".12" stroke="var(--a1)" stroke-opacity=".55" stroke-width="1.3"/>
+ <text x="26" y="253" class="colh t">1 · SPINAL REFLEX</text><text x="354" y="253" text-anchor="end" class="colh t">~30–80 ms</text>
+ <text x="26" y="271" class="sub">Knee jerk, hand from heat. Cord acts before you consciously know.</text>
+
+ <rect x="12" y="294" width="356" height="50" rx="12" fill="var(--a4)" fill-opacity=".12" stroke="var(--a4)" stroke-opacity=".55" stroke-width="1.3"/>
+ <text x="26" y="315" class="colh a">2 · BRAINSTEM STARTLE</text><text x="354" y="315" text-anchor="end" class="colh a">~30–100 ms</text>
+ <text x="26" y="333" class="sub">Blink, neck &amp; shoulder hunch. Fast protection shaped by posture &amp; mood.</text>
+
+ <rect x="12" y="356" width="356" height="50" rx="12" fill="var(--ink)" fill-opacity=".06" stroke="var(--ink)" stroke-opacity=".30" stroke-width="1.3"/>
+ <text x="26" y="377" class="colh">3 · CONSCIOUS CHOICE</text><text x="354" y="377" text-anchor="end" class="colh">~200+ ms</text>
+ <text x="26" y="395" class="sub">Deliberate reply, polite smile, social editing. Arrives after the jolt.</text>
+</svg>
+<figcaption id="dg-sp">A schematic, not an anatomy chart. Timings are typical ranges in healthy adults and shift with posture, age and stimulus strength.</figcaption>
+</figure>"""
+
+DIAGRAMS = {"01": NERVOUS, "02": BRAIN, "03": BRAINSTEM, "04": SPINAL}
