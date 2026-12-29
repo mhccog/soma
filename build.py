@@ -382,7 +382,7 @@ def module_page(m, mods, base, src_dir):
     for t, b in d["chunks"]:
         mm = re.match(r"(\d+)\.\s*(.*)", t)
         chunks.append(f'<section class="chunk reveal-in" id="c{mm.group(1)}"><h2><span class="cn">{mm.group(1)}</span>{esc(mm.group(2))}</h2>{render_body(b)}</section>')
-    sixty = md(d["sixty"])
+    sixty = cites(md(d["sixty"]))
     connects = link_out(cites(md(d["connects"], True)))
     chips = re.split(r"\s·\s", connects)
     conn_html = "".join(f"<li>{c}</li>" for c in chips if c.strip())

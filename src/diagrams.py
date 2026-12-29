@@ -191,4 +191,156 @@ SPINAL = """
 <figcaption id="dg-sp">A schematic, not an anatomy chart. Timings are typical ranges in healthy adults and shift with posture, age and stimulus strength.</figcaption>
 </figure>"""
 
-DIAGRAMS = {"01": NERVOUS, "02": BRAIN, "03": BRAINSTEM, "04": SPINAL}
+
+SENSES = """
+<figure class="diagram" aria-labelledby="dg-senses">
+<svg class="f5" viewBox="0 0 380 470" role="img" aria-label="Three groups of senses feed into the brain: outer senses such as sight, hearing and touch; body position and balance; and inner body signals. The brain combines them with predictions to produce perception.">
+ <style>
+  .f5 text,.f6 text,.f7 text{font-family:var(--font);fill:#1d1d1f}
+  .f5 .t,.f6 .t,.f7 .t{font-size:15px;font-weight:700}
+  .f5 .s,.f6 .s,.f7 .s{font-size:12.5px;font-weight:500;fill:#45454a}
+  .f5 .h,.f6 .h,.f7 .h{font-size:12px;font-weight:800;letter-spacing:.08em;fill:#0F766E}
+ </style><defs><marker id="ar5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#0F766E"/></marker></defs>
+ <text x="190" y="20" text-anchor="middle" class="h">SIGNALS COMING IN</text>
+ <rect x="8" y="34" width="114" height="154" rx="14" fill="#E6F4F1" stroke="#0F766E" stroke-width="1.3"/>
+ <rect x="133" y="34" width="114" height="154" rx="14" fill="#EEF0FC" stroke="#4F46B8" stroke-width="1.3"/>
+ <rect x="258" y="34" width="114" height="154" rx="14" fill="#FFF3E6" stroke="#B45309" stroke-width="1.3"/>
+ <text x="65" y="59" text-anchor="middle" class="t">Around you</text>
+ <text x="65" y="86" text-anchor="middle" class="s">Sight</text>
+ <text x="65" y="107" text-anchor="middle" class="s">Hearing</text>
+ <text x="65" y="128" text-anchor="middle" class="s">Touch</text>
+ <text x="65" y="149" text-anchor="middle" class="s">Taste and smell</text>
+ <text x="190" y="59" text-anchor="middle" class="t">Body in space</text>
+ <text x="190" y="86" text-anchor="middle" class="s">Proprioception</text>
+ <text x="190" y="102" text-anchor="middle" class="s">position, effort</text>
+ <text x="190" y="130" text-anchor="middle" class="s">Vestibular sense</text>
+ <text x="190" y="146" text-anchor="middle" class="s">head motion</text>
+ <text x="315" y="59" text-anchor="middle" class="t">Inside body</text>
+ <text x="315" y="86" text-anchor="middle" class="s">Interoception</text>
+ <text x="315" y="107" text-anchor="middle" class="s">heart, breath</text>
+ <text x="315" y="128" text-anchor="middle" class="s">gut, hunger</text>
+ <text x="315" y="149" text-anchor="middle" class="s">temperature</text>
+ <path d="M65 188V207H315V188M190 188V222M65 207H190" fill="none" stroke="#0F766E" stroke-width="1.8"/>
+ <path d="M190 216V226" fill="none" stroke="#0F766E" stroke-width="1.8" marker-end="url(#ar5)"/>
+ <rect x="45" y="230" width="290" height="92" rx="16" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+ <text x="190" y="256" text-anchor="middle" class="t">The brain combines and predicts</text>
+ <text x="190" y="279" text-anchor="middle" class="s">Gives more weight to clearer signals</text>
+ <text x="190" y="299" text-anchor="middle" class="s">Checks incoming signals against expectations</text>
+ <path d="M190 322V351" fill="none" stroke="#0F766E" stroke-width="1.8" marker-end="url(#ar5)"/>
+ <rect x="45" y="355" width="290" height="100" rx="16" fill="#E6F4F1" stroke="#0F766E" stroke-width="1.3"/>
+ <text x="190" y="382" text-anchor="middle" class="t">What you perceive</text>
+ <text x="190" y="405" text-anchor="middle" class="s">A useful best guess, not a recording</text>
+ <text x="190" y="426" text-anchor="middle" class="s">Shaped by attention, context and expectation</text>
+</svg>
+<figcaption id="dg-senses">A simplified map. Some signals, such as pain and temperature, cross these groups, and the number of senses depends on how you define them.</figcaption>
+</figure>"""
+
+MOVEMENT = """
+<figure class="diagram" aria-labelledby="dg-move">
+<svg class="f6" viewBox="0 0 380 500" role="img" aria-label="Movement loop: the motor cortex plans and sends a command, supported by the basal ganglia and cerebellum. Commands travel through the brainstem and spinal cord to muscles. A forward model predicts the result, and sensory feedback reports errors.">
+ <style>
+  .f5 text,.f6 text,.f7 text{font-family:var(--font);fill:#1d1d1f}
+  .f5 .t,.f6 .t,.f7 .t{font-size:15px;font-weight:700}
+  .f5 .s,.f6 .s,.f7 .s{font-size:12.5px;font-weight:500;fill:#45454a}
+  .f5 .h,.f6 .h,.f7 .h{font-size:12px;font-weight:800;letter-spacing:.08em;fill:#0F766E}
+ </style><defs><marker id="ar6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#0F766E"/></marker></defs>
+ <text x="190" y="20" text-anchor="middle" class="h">FROM INTENTION TO ACTION, AND BACK</text>
+
+ <rect x="8" y="38" width="174" height="78" rx="14" fill="#EEF0FC" stroke="#4F46B8" stroke-width="1.3"/>
+ <text x="95" y="63" text-anchor="middle" class="t">Basal ganglia</text>
+ <text x="95" y="84" text-anchor="middle" class="s">Select and start actions</text>
+ <text x="95" y="102" text-anchor="middle" class="s">Support habits</text>
+
+ <rect x="198" y="38" width="174" height="78" rx="14" fill="#FFF3E6" stroke="#B45309" stroke-width="1.3"/>
+ <text x="285" y="63" text-anchor="middle" class="t">Cerebellum</text>
+ <text x="285" y="84" text-anchor="middle" class="s">Timing and smoothness</text>
+ <text x="285" y="102" text-anchor="middle" class="s">Help correct errors</text>
+
+ <path d="M95 116V134H285V116" fill="none" stroke="#0F766E" stroke-width="1.8"/>
+ <path d="M190 134V151" fill="none" stroke="#0F766E" stroke-width="1.8" marker-end="url(#ar6)"/>
+
+ <rect x="45" y="155" width="290" height="62" rx="14" fill="#E6F4F1" stroke="#0F766E" stroke-width="2"/>
+ <text x="190" y="180" text-anchor="middle" class="t">Motor and planning cortex</text>
+ <text x="190" y="201" text-anchor="middle" class="s">Prepare the action and send commands</text>
+
+ <path d="M110 217V250" fill="none" stroke="#0F766E" stroke-width="1.8" marker-end="url(#ar6)"/>
+ <path d="M270 217V250" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#ar6)"/>
+
+ <rect x="8" y="254" width="196" height="80" rx="14" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.3"/>
+ <text x="106" y="279" text-anchor="middle" class="t">Actual movement</text>
+ <text x="106" y="300" text-anchor="middle" class="s">Brainstem and spinal cord</text>
+ <text x="106" y="318" text-anchor="middle" class="s">Muscles move the body</text>
+
+ <rect x="218" y="254" width="154" height="80" rx="14" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.3" stroke-dasharray="5 3"/>
+ <text x="295" y="279" text-anchor="middle" class="t">Forward model</text>
+ <text x="295" y="300" text-anchor="middle" class="s">Predicts how the</text>
+ <text x="295" y="318" text-anchor="middle" class="s">movement should feel</text>
+
+ <path d="M106 334V355H295V334" fill="none" stroke="#0F766E" stroke-width="1.8"/>
+ <path d="M190 355V371" fill="none" stroke="#0F766E" stroke-width="1.8" marker-end="url(#ar6)"/>
+
+ <rect x="45" y="375" width="290" height="110" rx="14" fill="#E6F4F1" stroke="#0F766E" stroke-width="1.3"/>
+ <text x="190" y="401" text-anchor="middle" class="t">Compare and correct</text>
+ <text x="190" y="424" text-anchor="middle" class="s">Sensory feedback meets prediction</text>
+ <text x="190" y="444" text-anchor="middle" class="s">Any mismatch is a prediction error</text>
+ <text x="190" y="464" text-anchor="middle" class="s">The brain adjusts the next movement</text>
+</svg>
+<figcaption id="dg-move">A simplified loop. In reality, these regions are linked by many two-way connections, and feedback arrives continuously while you move.</figcaption>
+</figure>"""
+
+GAIT = """
+<figure class="diagram" aria-labelledby="dg-gait">
+<svg class="f7" viewBox="0 0 380 440" role="img" aria-label="One gait cycle follows a single foot from landing through stance and swing until the same foot lands again. Double support occurs twice, when both feet touch the ground.">
+ <style>
+  .f5 text,.f6 text,.f7 text{font-family:var(--font);fill:#1d1d1f}
+  .f5 .t,.f6 .t,.f7 .t{font-size:15px;font-weight:700}
+  .f5 .s,.f6 .s,.f7 .s{font-size:12.5px;font-weight:500;fill:#45454a}
+  .f5 .h,.f6 .h,.f7 .h{font-size:12px;font-weight:800;letter-spacing:.08em;fill:#0F766E}
+ </style><defs><marker id="ar7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#0F766E"/></marker></defs>
+ <text x="190" y="20" text-anchor="middle" class="h">ONE GAIT CYCLE · FOLLOW THE LEFT FOOT</text>
+ <g transform="translate(0,25)">
+<g transform="translate(0,0)" fill="none" stroke="#0F766E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+ <circle cx="66" cy="32" r="10" fill="#E6F4F1"/>
+ <path d="M65 43L62 91"/><path d="M62 91L77 119L88 145H99"/><path d="M62 91L48 120L34 145H44"/>
+ <g stroke="#4F46B8" stroke-width="3.5"><path d="M64 57L50 76L40 88"/><path d="M64 57L78 75L91 78"/></g>
+ <path d="M15 150H112" stroke="#C7C7CC" stroke-width="1.5"/>
+ </g><g transform="translate(127,0)" fill="none" stroke="#0F766E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+ <circle cx="66" cy="32" r="10" fill="#E6F4F1"/>
+ <path d="M65 43L62 91"/><path d="M62 91L62 119L60 145H71"/><path d="M62 91L66 116L76 132L85 130"/>
+ <g stroke="#4F46B8" stroke-width="3.5"><path d="M64 57L62 78L64 95"/></g>
+ <path d="M15 150H112" stroke="#C7C7CC" stroke-width="1.5"/>
+ </g><g transform="translate(254,0)" fill="none" stroke="#0F766E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+ <circle cx="66" cy="32" r="10" fill="#E6F4F1"/>
+ <path d="M65 43L62 91"/><path d="M62 91L77 119L88 145H99"/><path d="M62 91L48 120L34 145H44"/>
+ <g stroke="#4F46B8" stroke-width="3.5"><path d="M64 57L50 76L40 88"/><path d="M64 57L78 75L91 78"/></g>
+ <path d="M15 150H112" stroke="#C7C7CC" stroke-width="1.5"/>
+ </g>
+ </g>
+ <text x="64" y="197" text-anchor="middle" class="t">Left lands</text>
+ <text x="191" y="197" text-anchor="middle" class="t">Left supports</text>
+ <text x="318" y="197" text-anchor="middle" class="t">Left lands again</text>
+ <text x="64" y="216" text-anchor="middle" class="s">Cycle starts</text>
+ <text x="191" y="216" text-anchor="middle" class="s">Body moves over it</text>
+ <text x="318" y="216" text-anchor="middle" class="s">Next cycle starts</text>
+
+ <text x="14" y="254" class="h">LEFT FOOT</text>
+ <rect x="14" y="264" width="211" height="42" rx="10" fill="#DDEFEA" stroke="#0F766E" stroke-width="1.3"/>
+ <rect x="225" y="264" width="141" height="42" rx="10" fill="#FFF3E6" stroke="#B45309" stroke-width="1.3"/>
+ <text x="119" y="290" text-anchor="middle" class="t">Stance: on ground</text>
+ <text x="295" y="290" text-anchor="middle" class="t">Swing: in air</text>
+
+ <text x="14" y="330" class="h">RIGHT FOOT</text>
+ <rect x="14" y="340" width="35" height="34" rx="0" fill="#DDEFEA" stroke="#0F766E" stroke-width="1.2"/>
+ <rect x="49" y="340" width="141" height="34" fill="#FFF3E6" stroke="#B45309" stroke-width="1.2"/>
+ <rect x="190" y="340" width="176" height="34" fill="#DDEFEA" stroke="#0F766E" stroke-width="1.2"/>
+ <text x="119" y="362" text-anchor="middle" class="s">Swing</text>
+ <text x="278" y="362" text-anchor="middle" class="s">Stance</text>
+
+ <rect x="14" y="378" width="35" height="5" rx="2" fill="#4F46B8"/><rect x="190" y="378" width="35" height="5" rx="2" fill="#4F46B8"/><rect x="14" y="390" width="14" height="14" rx="3" fill="#4F46B8"/>
+ <text x="36" y="400" class="s">Both feet touch at each change between legs:</text>
+ <text x="36" y="419" class="s">this is double support, twice per walking cycle.</text>
+</svg>
+<figcaption id="dg-gait">A simplified walking cycle. At a comfortable walk, each foot spends a little more of its cycle in stance than in swing. The split changes with speed.</figcaption>
+</figure>"""
+
+DIAGRAMS = {"01": NERVOUS, "02": BRAIN, "03": BRAINSTEM, "04": SPINAL, "05": SENSES, "06": MOVEMENT, "07": GAIT}
