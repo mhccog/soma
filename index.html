@@ -1,95 +1,168 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en-GB">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <title>Soma · the science behind reading people</title>
-<meta name="description" content="A mobile-first, offline-ready curriculum on the brain, senses and movement behind reading people. Quizzes, spaced review and honest source ratings.">
-<meta name="theme-color" content="#F5F5F7">
-<meta name="color-scheme" content="light only">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Soma">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="canonical" href="https://mhccog.github.io/soma/">
-<meta property="og:title" content="Soma · the science behind reading people">
-<meta property="og:description" content="A mobile-first, offline-ready curriculum on the brain, senses and movement behind reading people. Quizzes, spaced review and honest source ratings.">
-<meta property="og:image" content="https://mhccog.github.io/soma/assets/og.png">
-<link rel="stylesheet" href="assets/style.css?v=33-4fd3aa9">
-
-</head>
-<body class="home">
-<div class="progress-top" aria-hidden="true"><i></i></div>
-<header class="top"><div class="wrap row"><a class="brand" href="./"><span class="mark"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><defs><linearGradient id="mk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2DD4BF"/><stop offset="1" stop-color="#0F766E"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="#F0FDFA" stroke="rgba(13,148,136,.25)"/><path d="M22 9.5C19 6.5 11 7 10.5 12S20 16.5 21.5 21 13.5 27 10 23" fill="none" stroke="url(#mk)" stroke-width="2.6" stroke-linecap="round"/><circle cx="22" cy="9.5" r="2.4" fill="#0D9488"/><circle cx="10" cy="23" r="2.4" fill="#0F766E"/></svg></span><b>Soma</b></a>
-<nav class="nav"><a href="./" class="on">Modules</a><a href="guide.html">Guide</a>
-<button id="listenBtn" class="theme lsn-open" type="button" aria-label="Listen to this page" title="Listen"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg><span>Listen</span></button></nav></div></header>
+<meta content="A mobile-first, offline-ready curriculum on the brain, senses and movement behind reading people. Quizzes, spaced review and honest source ratings." name="description"/>
+<meta content="#F5F5F7" name="theme-color"/>
+<meta content="light only" name="color-scheme"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="Soma" name="apple-mobile-web-app-title"/>
+<link href="manifest.webmanifest" rel="manifest"/>
+<link href="assets/icon.svg" rel="icon" type="image/svg+xml"/>
+<link href="assets/icon-192.png" rel="icon" sizes="192x192" type="image/png"/>
+<link href="assets/apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="https://mhccog.github.io/soma/" rel="canonical"/>
+<meta content="Soma · the science behind reading people" property="og:title"/>
+<meta content="A mobile-first, offline-ready curriculum on the brain, senses and movement behind reading people. Quizzes, spaced review and honest source ratings." property="og:description"/>
+<meta content="https://mhccog.github.io/soma/assets/og.png" property="og:image"/>
+<link href="assets/style.css?v=43-5cc7663-68173" rel="stylesheet"/>
+<link href="assets/visuals.css?v=43-5cc7663-68173" rel="stylesheet"/></head>
+<body class="home vx">
+<div aria-hidden="true" class="progress-top"><i></i></div>
+<header class="top"><div class="wrap row"><a class="brand" href="./"><span class="mark"><svg aria-hidden="true" height="28" viewbox="0 0 32 32" width="28"><defs><lineargradient id="mk" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#2DD4BF"></stop><stop offset="1" stop-color="#0F766E"></stop></lineargradient></defs><rect fill="#F0FDFA" height="32" rx="9" stroke="rgba(13,148,136,.25)" width="32"></rect><path d="M22 9.5C19 6.5 11 7 10.5 12S20 16.5 21.5 21 13.5 27 10 23" fill="none" stroke="url(#mk)" stroke-linecap="round" stroke-width="2.6"></path><circle cx="22" cy="9.5" fill="#0D9488" r="2.4"></circle><circle cx="10" cy="23" fill="#0F766E" r="2.4"></circle></svg></span><b>Soma</b></a>
+<nav class="nav"><a class="on" href="./">Modules</a><a href="guide.html">Guide</a>
+<button aria-label="Listen to this page" class="theme lsn-open" id="listenBtn" title="Listen" type="button"><svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M4 14v-2a8 8 0 0 1 16 0v2"></path><rect height="6" rx="1.5" width="4" x="3" y="14"></rect><rect height="6" rx="1.5" width="4" x="17" y="14"></rect></svg><span>Listen</span></button></nav></div></header>
 <main>
-<section class="hero"><div class="hero-bg"><svg class="net" viewBox="0 0 400 300" aria-hidden="true" preserveAspectRatio="xMaxYMin meet">
-<g class="edges" stroke="currentColor" stroke-opacity=".28" stroke-width="1" fill="none">
-<path d="M40 60L130 110L220 70L320 130L370 60M130 110L100 210L210 190L320 130M210 190L300 250M100 210L40 260M220 70L230 20M320 130L360 210"/></g>
-<g class="nodes" fill="currentColor"><circle cx="40" cy="60" r="4"/><circle cx="130" cy="110" r="6"/><circle cx="220" cy="70" r="5"/><circle cx="320" cy="130" r="7"/><circle cx="370" cy="60" r="3.5"/><circle cx="100" cy="210" r="5"/><circle cx="210" cy="190" r="6"/><circle cx="300" cy="250" r="4"/><circle cx="40" cy="260" r="3.5"/><circle cx="230" cy="20" r="3"/><circle cx="360" cy="210" r="4"/></g></svg></div><div class="wrap">
-<p class="eyebrow">Soma · the science behind reading people</p>
-<h1 class="grab"><span>Notice.</span></h1>
-<p class="lede">People show you their body's state, not their thoughts. Learn the machinery: brain, nerves, senses, movement. Then you'll read <em>less</em> into each cue, and <em>better</em> into the pattern.</p>
-<p class="listen-hint"><button class="lh-btn" type="button" data-lsn-start><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>Listen to this page</button><span>Any page, any time. Pick a voice and a speed. Works offline.</span></p>
-<p class="notice-first" id="noticeFirst"><b>Notice first</b><span></span></p>
-<div class="cta"><a class="btn primary" id="continueBtn" href="module-01.html">Start module 01</a><a class="btn ghost" href="guide.html">How it works</a></div>
-<ul class="stats"><li><b>12</b> modules</li><li><b>25–35</b> min each</li><li><b>4</b> spaced reviews</li><li><b>3</b> source ratings</li></ul>
-</div></section>
-<section class="wrap due" id="due" hidden><h2>Review today</h2><ul id="dueList"></ul></section>
-<section class="wrap"><div class="sec-h"><h2>The map</h2><p class="small"><span id="overall">0%</span> through · <span id="doneCount">0</span> of 7 ready modules finished</p></div>
-<div class="grid"><a class="card written" href="module-01.html" data-num="01" style="--h1:172;--h2:230;--i:0">
-<div class="ring"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="rt" cx="24" cy="24" r="21"/><circle class="rp" cx="24" cy="24" r="21" pathLength="100"/></svg><div class="ri"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.4"/><circle cx="18" cy="7" r="2.4"/><circle cx="12" cy="18" r="2.4"/><path d="M8.2 6.4l7.6.4M7.2 8l3.6 8M16.9 9.2l-3.8 7"/></svg></div></div>
-<div class="cb"><div class="cnum">01<span class="pill ok">Ready</span></div><h3>The nervous system: your body&#x27;s wiring</h3><p>Get one clear mental map (brain, spinal cord, nerves, autonomic) so everything later has somewhere to attach.</p><ul class="chips"><li>CNS vs PNS</li><li>neurons and glia</li><li>electrical and chemical…</li></ul></div></a>
-<a class="card written" href="module-02.html" data-num="02" style="--h1:265;--h2:320;--i:1">
-<div class="ring"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="rt" cx="24" cy="24" r="21"/><circle class="rp" cx="24" cy="24" r="21" pathLength="100"/></svg><div class="ri"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M12 5a3.5 3.5 0 0 0-6.6 1.4A3.6 3.6 0 0 0 4 12a3.6 3.6 0 0 0 2 3.3A3.5 3.5 0 0 0 12 19"/><path d="M12 5a3.5 3.5 0 0 1 6.6 1.4A3.6 3.6 0 0 1 20 12a3.6 3.6 0 0 1-2 3.3A3.5 3.5 0 0 1 12 19"/></svg></div></div>
-<div class="cb"><div class="cnum">02<span class="pill ok">Ready</span></div><h3>The brain: a tour of the parts</h3><p>Know the main structures and what they do, and drop the "reptile / emotional / thinking brain" layers story.</p><ul class="chips"><li>lobes and cortex</li><li>deep structures</li><li>cerebellum</li></ul></div></a>
-<a class="card written" href="module-03.html" data-num="03" style="--h1:350;--h2:20;--i:2">
-<div class="ring"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="rt" cx="24" cy="24" r="21"/><circle class="rp" cx="24" cy="24" r="21" pathLength="100"/></svg><div class="ri"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.2-6 4 12 2.3-6H21"/></svg></div></div>
-<div class="cb"><div class="cnum">03<span class="pill ok">Ready</span></div><h3>Brainstem, autonomic states and the vagus nerve</h3><p>Understand arousal, calm and threat responses in the body, and be honest about which polyvagal claims hold up.</p><ul class="chips"><li>brainstem jobs</li><li>sympathetic /…</li><li>fight, flight, freeze</li></ul></div></a>
-<a class="card written" href="module-04.html" data-num="04" style="--h1:45;--h2:15;--i:3">
-<div class="ring"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="rt" cx="24" cy="24" r="21"/><circle class="rp" cx="24" cy="24" r="21" pathLength="100"/></svg><div class="ri"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></div></div>
-<div class="cb"><div class="cnum">04<span class="pill ok">Ready</span></div><h3>Spinal cord, reflexes and fast loops</h3><p>See how the body reacts before "you" decide, and why some responses are faster than conscious intent.</p><ul class="chips"><li>spinal cord layout</li><li>reflex arcs</li><li>central pattern generators</li></ul></div></a>
-<a class="card written" href="module-05.html" data-num="05" style="--h1:190;--h2:240;--i:4">
-<div class="ring"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="rt" cx="24" cy="24" r="21"/><circle class="rp" cx="24" cy="24" r="21" pathLength="100"/></svg><div class="ri"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div></div>
-<div class="cb"><div class="cnum">05<span class="pill ok">Ready</span></div><h3>The senses: touch, proprioception, vestibular, interoception</h3><p>Know all the body's senses, including the "hidden" ones that tell the brain where the body is, how it is balanced and how it feels inside.</p><ul class="chips"><li>touch and pain</li><li>proprioception</li><li>vestibular sense</li></ul></div></a>
-<a class="card written" href="module-06.html" data-num="06" style="--h1:130;--h2:175;--i:5">
-<div class="ring"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="rt" cx="24" cy="24" r="21"/><circle class="rp" cx="24" cy="24" r="21" pathLength="100"/></svg><div class="ri"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg></div></div>
-<div class="cb"><div class="cnum">06<span class="pill ok">Ready</span></div><h3>Movement and motor control</h3><p>Understand how intention becomes movement, and what that means for posture, gesture and stillness.</p><ul class="chips"><li>motor cortex and descending…</li><li>cerebellum</li><li>basal ganglia</li></ul></div></a>
-<a class="card written" href="module-07.html" data-num="07" style="--h1:28;--h2:340;--i:6">
-<div class="ring"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="rt" cx="24" cy="24" r="21"/><circle class="rp" cx="24" cy="24" r="21" pathLength="100"/></svg><div class="ri"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="4.5" r="1.8"/><path d="M9 21l3-7 3 3v4M12 14l-1-5 4-1 2 3M11 9l-3 3"/></svg></div></div>
-<div class="cb"><div class="cnum">07<span class="pill ok">Ready</span></div><h3>Gait and the psychology of walking</h3><p>Learn what walking is mechanically and what people can and cannot reliably read from how someone walks.</p><ul class="chips"><li>the gait cycle</li><li>spinal and brain control of…</li><li>biological-motion perception</li></ul></div></a>
-<a class="card soon" href="module-08.html" data-num="08" style="--h1:330;--h2:280;--i:7">
-<div class="ring"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="rt" cx="24" cy="24" r="21"/><circle class="rp" cx="24" cy="24" r="21" pathLength="100"/></svg><div class="ri"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.7A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></svg></div></div>
-<div class="cb"><div class="cnum">08<span class="pill soon">Coming soon</span></div><h3>Emotion and feeling: how the body becomes a mood</h3><p>Separate <em>arousal in the body</em>, <em>feelings you notice</em> and <em>emotions you name</em>, and see why the same body state can mean different things.</p><ul class="chips"><li>affect</li><li>interoception and predictions</li><li>autonomic patterns in emotion</li></ul></div></a>
-<a class="card soon" href="module-09.html" data-num="09" style="--h1:210;--h2:270;--i:8">
-<div class="ring"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="rt" cx="24" cy="24" r="21"/><circle class="rp" cx="24" cy="24" r="21" pathLength="100"/></svg><div class="ri"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14.2s1.5 2.3 4 2.3 4-2.3 4-2.3"/><circle cx="9" cy="10" r=".7"/><circle cx="15" cy="10" r=".7"/></svg></div></div>
-<div class="cb"><div class="cnum">09<span class="pill soon">Coming soon</span></div><h3>Faces, gaze and voice</h3><p>Know how faces, eyes and voices are produced and perceived, and what they can and cannot tell you.</p><ul class="chips"><li>the facial nerve and muscles</li><li>face perception in the brain</li><li>gaze, eye contact norms and…</li></ul></div></a>
-<a class="card soon" href="module-10.html" data-num="10" style="--h1:160;--h2:215;--i:9">
-<div class="ring"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="rt" cx="24" cy="24" r="21"/><circle class="rp" cx="24" cy="24" r="21" pathLength="100"/></svg><div class="ri"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg></div></div>
-<div class="cb"><div class="cnum">10<span class="pill soon">Coming soon</span></div><h3>Nonverbal behaviour and presence</h3><p>Understand how people coordinate, mirror and signal status, and which "presence hacks" survive testing.</p><ul class="chips"><li>synchrony and mimicry</li><li>mirror-neuron claims vs…</li><li>warmth and competence</li></ul></div></a>
-<a class="card soon" href="module-11.html" data-num="11" style="--h1:8;--h2:45;--i:10">
-<div class="ring"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="rt" cx="24" cy="24" r="21"/><circle class="rp" cx="24" cy="24" r="21" pathLength="100"/></svg><div class="ri"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 8v5M12 16v.4"/></svg></div></div>
-<div class="cb"><div class="cnum">11<span class="pill soon">Coming soon</span></div><h3>Myths and limits: lie detection and debunked tells</h3><p>Hold a calibrated, honest view of what nonverbal "reading" can and cannot do.</p><ul class="chips"><li>how accurate people are at…</li><li>why stress ≠ lying</li><li>baselines and why they are…</li></ul></div></a>
-<a class="card soon" href="module-12.html" data-num="12" style="--h1:90;--h2:150;--i:11">
-<div class="ring"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="rt" cx="24" cy="24" r="21"/><circle class="rp" cx="24" cy="24" r="21" pathLength="100"/></svg><div class="ri"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/></svg></div></div>
-<div class="cb"><div class="cnum">12<span class="pill soon">Coming soon</span></div><h3>Applying it: meetings and clients</h3><p>Turn the science into a short, honest routine for first meetings, tense moments and intros, without over-reading.</p><ul class="chips"><li>pre-meeting state</li><li>opening 90 seconds</li><li>baseline + change + cluster…</li></ul></div></a></div></section>
-<section class="wrap keys"><h2>Read the flags</h2>
-<div class="keygrid">
+<section class="wrap vx-home-hero-wrap"><div class="vx-home-hero">
+<img alt="Illustration of a bright craft workshop where two people talk across a workbench." decoding="async" src="assets/visuals/home-hero.webp"/>
+<div class="vx-hero-txt"><p class="eyebrow">Soma · the science behind reading people</p><h1>Notice.</h1>
+<p class="lede">People show you their body's state, not their thoughts. Learn the machinery, then read less into each cue and better into the pattern.</p>
+<p class="listen-hint"><button class="lh-btn" data-lsn-start="" type="button"><svg aria-hidden="true" fill="currentColor" height="14" viewbox="0 0 24 24" width="14"><path d="M8 5.5v13l10.5-6.5z"></path></svg>Listen to this page</button><span>Any page, any time. Pick a voice and a speed. Works offline.</span></p><p class="notice-first" id="noticeFirst"><b>Notice first</b><span></span></p><div class="cta"><a class="btn primary" href="module-01.html" id="continueBtn">Start module 01</a><a class="btn ghost" href="guide.html">How it works</a></div></div></div></section><section class="wrap"><h2 class="vx-sr">Visual drills</h2><a class="vx-drill-card" href="drills.html"><img alt="" decoding="async" loading="lazy" src="assets/visuals/drill-noise.webp"/>
+<div><small>Visual drills</small><b>Work it out from the picture</b><span id="vxHomeProg">20 rounds · 4 short sessions</span><div class="vx-drill-bar" id="vxHomeBar"><i></i></div></div><span aria-hidden="true" class="vx-go">›</span></a></section>
+<section class="wrap due" hidden="" id="due"><h2>Review today</h2><ul id="dueList"></ul></section>
+<section class="wrap"><div class="sec-h"><h2>The map</h2></div><div class="vx-overall"><div class="vx-prog-ring" id="vxOverallRing"><b id="vxOverallPct">0%</b></div>
+<div><b>Your progress</b><div class="small"><span id="overall">0%</span> through · <span id="doneCount">0</span> of 7 ready modules finished</div></div></div>
+<nav aria-label="The four layers" class="vx-layers"><a href="module-01.html"><i></i><span>Foundation</span><span class="small">01–04</span></a><a href="module-05.html"><i></i><span>Senses and movement</span><span class="small">05–07</span></a><a href="module-08.html"><i></i><span>Emotion and expression</span><span class="small">08–10</span></a><a href="module-11.html"><i></i><span>Judgement and use</span><span class="small">11–12</span></a></nav>
+<div class="grid"><a class="card vx-mcard written" data-num="01" href="module-01.html" style="--h1:172;--h2:230;--i:0">
+<div class="vx-mthumb diagram"><span class="vx-mbadge">01</span><svg aria-hidden="true" class="vx-thumb-art" viewbox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<lineargradient id="t1-bg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#F7FCFB"></stop><stop offset="1" stop-color="#E4F3F0"></stop></lineargradient>
+<lineargradient id="t1-brain" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2DD4BF"></stop><stop offset="1" stop-color="#4F46E5"></stop></lineargradient>
+</defs>
+<rect fill="url(#t1-bg)" height="180" width="320"></rect>
+<g fill="#E7EEF2" stroke="#C5D2D8" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6">
+<circle cx="160" cy="36" r="22"></circle>
+<path d="M132 66 C146 60 174 60 188 66 L196 118 C196 126 188 130 180 128 L140 128 C132 130 124 126 124 118 Z"></path>
+<path d="M132 70 C122 74 116 86 114 104 C113 112 108 116 104 112 C100 106 104 86 112 74 C118 66 126 66 132 70 Z"></path>
+<path d="M188 70 C198 74 204 86 206 104 C207 112 212 116 216 112 C220 106 216 86 208 74 C202 66 194 66 188 70 Z"></path>
+<path d="M142 128 C140 146 138 160 136 174 L150 174 C152 160 154 146 156 132 Z"></path>
+<path d="M178 128 C180 146 182 160 184 174 L170 174 C168 160 166 146 164 132 Z"></path>
+</g>
+<circle cx="160" cy="36" fill="url(#t1-brain)" r="15"></circle>
+<path d="M160 24 V48 M153 30 C156 33 156 39 153 42 M167 30 C164 33 164 39 167 42" fill="none" stroke="#fff" stroke-linecap="round" stroke-opacity=".7" stroke-width="1.6"></path>
+<path d="M160 52 V124" fill="none" stroke="url(#t1-brain)" stroke-linecap="round" stroke-width="5"></path>
+<g fill="none" stroke="#14B8A6" stroke-dasharray="5 4" stroke-linecap="round" stroke-width="2.4">
+<path d="M160 78 C146 84 132 92 122 106"></path>
+<path d="M160 78 C174 84 188 92 198 106"></path>
+<path d="M160 112 C152 132 148 150 146 168"></path>
+<path d="M160 112 C168 132 172 150 174 168"></path>
+</g>
+<g fill="none" stroke="#D97706" stroke-linecap="round" stroke-width="2">
+<path d="M152 70 V116"></path>
+<path d="M168 70 V116"></path>
+</g>
+<g fill="#D97706">
+<circle cx="152" cy="80" r="2.1"></circle><circle cx="152" cy="92" r="2.1"></circle><circle cx="152" cy="104" r="2.1"></circle>
+<circle cx="168" cy="80" r="2.1"></circle><circle cx="168" cy="92" r="2.1"></circle><circle cx="168" cy="104" r="2.1"></circle>
+</g>
+</svg></div>
+<div class="vx-mbody"><h3>The nervous system: your body's wiring</h3><p>Get one clear mental map (brain, spinal cord, nerves, autonomic) so everything later has somewhere to attach.</p><div aria-hidden="true" class="vx-steps"><i></i><i></i><i></i><i></i><i></i><small>Not started</small></div></div></a>
+<a class="card vx-mcard written" data-num="02" href="module-02.html" style="--h1:265;--h2:320;--i:1">
+<div class="vx-mthumb diagram"><span class="vx-mbadge">02</span><svg aria-hidden="true" class="vx-mini" focusable="false" viewbox="0 0 380 290">
+<defs>
+<clippath id="hm02-cer"><path d="M58 150C40 100 80 42 160 40C240 36 312 70 314 132C316 172 292 192 262 194L122 198C90 198 70 182 58 150Z"></path></clippath>
+<lineargradient id="hm02-gb" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="var(--c1)"></stop><stop offset="1" stop-color="var(--c2)"></stop></lineargradient>
+</defs>
+<g clip-path="url(#hm02-cer)">
+<rect fill="var(--lobe-f)" height="290" width="380" x="0" y="0"></rect>
+<path d="M172 20C178 70 172 120 180 170L264 170L264 20Z" fill="var(--lobe-p)"></path>
+<path d="M264 20C270 80 264 140 268 200L380 200L380 20Z" fill="var(--lobe-o)"></path>
+<path d="M148 196C142 184 144 170 156 164C176 154 196 148 214 146C236 148 252 156 268 166L268 198C236 200 190 202 156 198C150 198 148 197 148 196Z" fill="var(--lobe-t)"></path>
+</g>
+<path d="M58 150C40 100 80 42 160 40C240 36 312 70 314 132C316 172 292 192 262 194L122 198C90 198 70 182 58 150Z" fill="none" stroke="var(--ink)" stroke-opacity=".55" stroke-width="2"></path>
+<path class="fold" d="M120 70C140 90 128 108 150 120M200 60C210 80 232 84 236 108M95 130C112 138 118 124 136 132M250 96C262 108 280 104 290 122M180 150C190 160 212 160 224 150" fill="none" stroke="var(--ink)" stroke-linecap="round" stroke-opacity=".28" stroke-width="2"></path>
+<path d="M196 196C198 222 206 244 214 266L238 266C236 244 240 218 242 194Z" fill="var(--lobe-s)" stroke="var(--ink)" stroke-opacity=".5" stroke-width="2"></path>
+<ellipse cx="282" cy="214" fill="var(--lobe-c)" rx="48" ry="27" stroke="var(--ink)" stroke-opacity=".5" stroke-width="2"></ellipse>
+<path d="M246 214h72M250 206h64M254 222h60" stroke="var(--ink)" stroke-linecap="round" stroke-opacity=".25" stroke-width="2"></path>
+<g class="lbl">
+<path d="M112 90H66"></path><text x="4" y="86">Frontal</text><text class="sub" x="4" y="102">plan, act</text>
+<path d="M220 52V26H262"></path><text x="266" y="30">Parietal</text><text class="sub" x="266" y="46">body map, space</text>
+<path d="M300 96H322"></path><text x="322" y="118">Occipital</text><text class="sub" x="322" y="134">vision</text>
+<path d="M150 170L96 226"></path><text x="6" y="244">Temporal</text><text class="sub" x="6" y="260">hearing, memory, faces</text>
+<path d="M300 238V252"></path><text class="c" x="256" y="268">Cerebellum</text>
+<path d="M226 252H250"></path><text class="c" x="186" y="280">Brainstem</text>
+</g>
+</svg></div>
+<div class="vx-mbody"><h3>The brain: a tour of the parts</h3><p>Know the main structures and what they do, and drop the "reptile / emotional / thinking brain" layers story.</p><div aria-hidden="true" class="vx-steps"><i></i><i></i><i></i><i></i><i></i><small>Not started</small></div></div></a>
+<a class="card vx-mcard written" data-num="03" href="module-03.html" style="--h1:350;--h2:20;--i:2">
+<div class="vx-mthumb diagram"><span class="vx-mbadge">03</span><svg aria-hidden="true" class="vx-thumb-art" viewbox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#FDECEE" height="180" width="320"></rect>
+<ellipse cx="150" cy="28" fill="#D9D3F7" rx="34" ry="18"></ellipse>
+<path d="M128 46 H172 C174 58 176 66 174 76 H126 C124 66 126 56 128 46 Z" fill="#F6B26B"></path>
+<path d="M126 78 H174 C182 86 196 94 196 112 C196 128 182 136 174 140 H126 C112 136 98 126 98 112 C98 94 112 84 126 78 Z" fill="#F28B82"></path>
+<path d="M128 142 H172 C170 154 166 164 164 172 H136 C134 164 130 154 128 142 Z" fill="#C58BE0"></path>
+<ellipse cx="214" cy="108" fill="#4A97DC" rx="36" ry="30"></ellipse>
+<g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-opacity=".7" stroke-width="3">
+<path d="M190 96 C206 90 228 92 240 102"></path>
+<path d="M188 110 C206 104 230 106 242 116"></path>
+<path d="M190 124 C206 118 228 120 238 128"></path>
+</g>
+</svg></div>
+<div class="vx-mbody"><h3>Brainstem, autonomic states and the vagus nerve</h3><p>Understand arousal, calm and threat responses in the body, and be honest about which polyvagal claims hold up.</p><div aria-hidden="true" class="vx-steps"><i></i><i></i><i></i><i></i><i></i><small>Not started</small></div></div></a>
+<a class="card vx-mcard written" data-num="04" href="module-04.html" style="--h1:45;--h2:15;--i:3">
+<div class="vx-mthumb diagram"><span class="vx-mbadge">04</span><svg aria-hidden="true" class="vx-thumb-art" viewbox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#EEF2FF" height="180" width="320"></rect>
+<circle cx="160" cy="92" fill="#F4F1E4" r="62" stroke="#C9C2A8" stroke-width="4"></circle>
+<path d="M160 58 C146 70 132 78 128 96 C126 112 140 124 160 118 C180 124 194 112 192 96 C188 78 174 70 160 58 Z" fill="#C7C3E8"></path>
+<path d="M160 70 V112" stroke="#8B86B8" stroke-linecap="round" stroke-width="3"></path>
+<path d="M118 52 C132 62 142 70 150 80" fill="none" stroke="#2563EB" stroke-linecap="round" stroke-width="7"></path>
+<circle cx="112" cy="46" fill="#93C5FD" r="9" stroke="#2563EB" stroke-width="3"></circle>
+<path d="M150 122 C132 136 112 142 92 138" fill="none" stroke="#EA580C" stroke-linecap="round" stroke-width="7"></path>
+<rect fill="#FBD5C0" height="52" rx="10" width="36" x="28" y="70"></rect>
+<rect fill="#F4A6A0" height="52" rx="10" width="36" x="256" y="70"></rect>
+</svg></div>
+<div class="vx-mbody"><h3>Spinal cord, reflexes and fast loops</h3><p>See how the body reacts before "you" decide, and why some responses are faster than conscious intent.</p><div aria-hidden="true" class="vx-steps"><i></i><i></i><i></i><i></i><i></i><small>Not started</small></div></div></a>
+<a class="card vx-mcard written" data-num="05" href="module-05.html" style="--h1:190;--h2:240;--i:4">
+<div class="vx-mthumb"><span class="vx-mbadge">05</span><img alt="" class="vx-thumb-05" decoding="async" loading="lazy" src="assets/visuals/mod-balance.webp"/></div>
+<div class="vx-mbody"><h3>The senses: touch, proprioception, vestibular, interoception</h3><p>Know all the body's senses, including the "hidden" ones that tell the brain where the body is, how it is balanced and how it feels inside.</p><div aria-hidden="true" class="vx-steps"><i></i><i></i><i></i><i></i><i></i><small>Not started</small></div></div></a>
+<a class="card vx-mcard written" data-num="06" href="module-06.html" style="--h1:130;--h2:175;--i:5">
+<div class="vx-mthumb"><span class="vx-mbadge">06</span><img alt="" class="vx-thumb-06" decoding="async" loading="lazy" src="assets/visuals/drill-fan.webp"/></div>
+<div class="vx-mbody"><h3>Movement and motor control</h3><p>Understand how intention becomes movement, and what that means for posture, gesture and stillness.</p><div aria-hidden="true" class="vx-steps"><i></i><i></i><i></i><i></i><i></i><small>Not started</small></div></div></a>
+<a class="card vx-mcard written" data-num="07" href="module-07.html" style="--h1:28;--h2:340;--i:6">
+<div class="vx-mthumb"><span class="vx-mbadge">07</span><img alt="" class="vx-thumb-07" decoding="async" loading="lazy" src="assets/visuals/mod-walk.webp"/></div>
+<div class="vx-mbody"><h3>Gait and the psychology of walking</h3><p>Learn what walking is mechanically and what people can and cannot reliably read from how someone walks.</p><div aria-hidden="true" class="vx-steps"><i></i><i></i><i></i><i></i><i></i><small>Not started</small></div></div></a>
+<a class="card vx-mcard soon" data-num="08" href="module-08.html" style="--h1:330;--h2:280;--i:7">
+<div class="vx-mthumb diagram"><span class="vx-mbadge">08</span><svg aria-hidden="true" class="ico" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.7A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"></path></svg></div>
+<div class="vx-mbody"><h3>Emotion and feeling: how the body becomes a mood</h3><p>Separate <em>arousal in the body</em>, <em>feelings you notice</em> and <em>emotions you name</em>, and see why the same body state can mean different things.</p><div aria-hidden="true" class="vx-steps"><i></i><i></i><i></i><i></i><i></i><small>Not written yet</small></div></div></a>
+<a class="card vx-mcard soon" data-num="09" href="module-09.html" style="--h1:210;--h2:270;--i:8">
+<div class="vx-mthumb diagram"><span class="vx-mbadge">09</span><svg aria-hidden="true" class="ico" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><circle cx="12" cy="12" r="9"></circle><path d="M8 14.2s1.5 2.3 4 2.3 4-2.3 4-2.3"></path><circle cx="9" cy="10" r=".7"></circle><circle cx="15" cy="10" r=".7"></circle></svg></div>
+<div class="vx-mbody"><h3>Faces, gaze and voice</h3><p>Know how faces, eyes and voices are produced and perceived, and what they can and cannot tell you.</p><div aria-hidden="true" class="vx-steps"><i></i><i></i><i></i><i></i><i></i><small>Not written yet</small></div></div></a>
+<a class="card vx-mcard soon" data-num="10" href="module-10.html" style="--h1:160;--h2:215;--i:9">
+<div class="vx-mthumb diagram"><span class="vx-mbadge">10</span><svg aria-hidden="true" class="ico" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><circle cx="9" cy="12" r="6"></circle><circle cx="15" cy="12" r="6"></circle></svg></div>
+<div class="vx-mbody"><h3>Nonverbal behaviour and presence</h3><p>Understand how people coordinate, mirror and signal status, and which "presence hacks" survive testing.</p><div aria-hidden="true" class="vx-steps"><i></i><i></i><i></i><i></i><i></i><small>Not written yet</small></div></div></a>
+<a class="card vx-mcard soon" data-num="11" href="module-11.html" style="--h1:8;--h2:45;--i:10">
+<div class="vx-mthumb diagram"><span class="vx-mbadge">11</span><svg aria-hidden="true" class="ico" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M12 8v5M12 16v.4"></path></svg></div>
+<div class="vx-mbody"><h3>Myths and limits: lie detection and debunked tells</h3><p>Hold a calibrated, honest view of what nonverbal "reading" can and cannot do.</p><div aria-hidden="true" class="vx-steps"><i></i><i></i><i></i><i></i><i></i><small>Not written yet</small></div></div></a>
+<a class="card vx-mcard soon" data-num="12" href="module-12.html" style="--h1:90;--h2:150;--i:11">
+<div class="vx-mthumb diagram"><span class="vx-mbadge">12</span><svg aria-hidden="true" class="ico" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4.5"></circle><circle cx="12" cy="12" r=".8"></circle></svg></div>
+<div class="vx-mbody"><h3>Applying it: meetings and clients</h3><p>Turn the science into a short, honest routine for first meetings, tense moments and intros, without over-reading.</p><div aria-hidden="true" class="vx-steps"><i></i><i></i><i></i><i></i><i></i><small>Not written yet</small></div></div></a></div></section>
+<section class="wrap keys"><details class="vx-fold"><summary>Read the flags</summary><div class="vx-fold-b"><div class="keygrid">
 <div class="flag flag-myth"><div class="flag-tag"><span class="dot"></span>Myth</div><p>Widely believed, contradicted by good evidence. Always followed by the correction.</p></div>
 <div class="flag flag-contested"><div class="flag-tag"><span class="dot"></span>Contested</div><p>Experts disagree. Both sides are named.</p></div>
 <div class="flag flag-untested"><div class="flag-tag"><span class="dot"></span>Untested</div><p>Plausible, or a coach's view, with no good test behind it.</p></div>
-<div class="flag flag-solid"><div class="flag-tag"><span class="dot"></span>Solid</div><p>Replicated, reviewed, or textbook-level.</p></div></div>
-<h2>Rate the source</h2>
-<div class="keygrid three"><div class="rate"><span class="badge b-high">High</span><p>Peer-reviewed reviews, meta-analyses, textbooks, expert-panel consensus.</p></div>
+<div class="flag flag-solid"><div class="flag-tag"><span class="dot"></span>Solid</div><p>Replicated, reviewed, or textbook-level.</p></div></div></div></details>
+
+<details class="vx-fold"><summary>Rate the source</summary><div class="vx-fold-b"><div class="keygrid three"><div class="rate"><span class="badge b-high">High</span><p>Peer-reviewed reviews, meta-analyses, textbooks, expert-panel consensus.</p></div>
 <div class="rate"><span class="badge b-medium">Medium</span><p>Single studies, opinion papers, science press, one side of a live debate.</p></div>
-<div class="rate"><span class="badge b-low">Low</span><p>Popular books, blogs, coach claims. Treat as hypotheses.</p></div></div></section>
+<div class="rate"><span class="badge b-low">Low</span><p>Popular books, blogs, coach claims. Treat as hypotheses.</p></div></div></div></details>
+</section>
 </main>
 <footer class="foot"><div class="wrap"><p><b>Soma</b> · the science behind reading people. Built from plain-text notes; sources rated High / Medium / Low. Not medical advice.</p>
-<p class="small">Sister sites: <a href="https://mhccog.github.io/read-the-room/" target="_blank" rel="noopener">Read the Room</a> · <a href="https://mhccog.github.io/read-anyone/" target="_blank" rel="noopener">Read Anyone</a> · <a href="https://mhccog.github.io/behavior-ops/" target="_blank" rel="noopener">Read &amp; Connect</a> · Build 2026-12-29 (v33)</p></div></footer>
-<script src="assets/app.js?v=33-4fd3aa9" defer></script>
-<script src="assets/listen.js?v=33-4fd3aa9" defer></script>
-</body></html>
+<p class="small">Sister sites: <a href="https://mhccog.github.io/read-the-room/" rel="noopener" target="_blank">Read the Room</a> · <a href="https://mhccog.github.io/read-anyone/" rel="noopener" target="_blank">Read Anyone</a> · <a href="https://mhccog.github.io/behavior-ops/" rel="noopener" target="_blank">Read &amp; Connect</a> · Build 2026-12-29 (v43)</p></div></footer>
+<script defer="" src="assets/app.js?v=43-5cc7663-68173"></script>
+<script defer="" src="assets/listen.js?v=43-5cc7663-68173"></script>
+<script>window.SOMA_DRILLS={"rounds": [{"id": "r01"}, {"id": "r02"}, {"id": "r03"}, {"id": "r04"}, {"id": "r05"}, {"id": "r06"}, {"id": "r07"}, {"id": "r08"}, {"id": "r09"}, {"id": "r10"}, {"id": "r11"}, {"id": "r12"}, {"id": "r13"}, {"id": "r14"}, {"id": "r15"}, {"id": "r16"}, {"id": "r17"}, {"id": "r18"}, {"id": "r19"}, {"id": "r20"}]};</script><script defer="" src="assets/play.js?v=43-5cc7663-68173"></script></body></html>

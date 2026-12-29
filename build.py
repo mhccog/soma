@@ -450,6 +450,12 @@ def main():
     write("manifest.webmanifest", json.dumps(man, indent=2))
     write(".nojekyll", "")
     print(f"built {len(pages)} pages · cache soma-v{v} · written modules: {[m['num'] for m in mods if m['written']]}")
+    # visual-first layer (src/visuals/visual_build.py). Set SOMA_VISUAL=0 to build the plain site.
+    if os.environ.get("SOMA_VISUAL", "1") != "0" and os.path.exists(os.path.join(HERE, "src", "visuals", "visual_build.py")):
+        sys.path.insert(0, os.path.join(HERE, "src", "visuals"))
+        import visual_build
+        visual_build.apply(mods)
+        visual_build.finish_version(v)
 
 if __name__ == "__main__":
     main()

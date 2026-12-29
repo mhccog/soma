@@ -34,6 +34,8 @@
     Array.prototype.forEach.call(container.childNodes, function (n) {
       if (n.nodeType === 1 && /^H[12]$/.test(n.tagName)) {
         cur = { title: htext(n), nodes: [n] }; out.push(cur);
+      } else if (n.nodeType === 1 && n.tagName === "DETAILS" && n.classList.contains("vx-fold")) {
+        cur = { title: titleOf(n), nodes: [n] }; out.push(cur); cur = null;
       } else if (n.nodeType === 1 && n.tagName === "HR") {
         /* skip rules */
       } else (cur || intro).nodes.push(n);
@@ -59,11 +61,25 @@
         if (ch.matches("section, figure.diagram, details.connects, .outline")) out.push({ title: titleOf(ch), nodes: [ch] });
       });
     } else if ($("main.guide") || document.body.classList.contains("soonp")) {
-      out = splitByHeadings(main, $("main.guide") ? "Guide" : "");
+      var outline = $(".outline", main);
+      if (outline && !$("main.guide")) {
+        var hero2 = $(".mhero", main); if (hero2) out.push({ title: titleOf(hero2), nodes: [hero2] });
+        out = out.concat(splitByHeadings(outline, "What's planned"));
+        var pg = $(".pager", main); if (pg) out.push({ title: "Next and previous", nodes: [pg] });
+      } else out = splitByHeadings(main, $("main.guide") ? "Guide" : "");
     } else {
       Array.prototype.forEach.call(main.children, function (ch) {
         if (ch.matches("section") && !ch.hidden) out.push({ title: titleOf(ch), nodes: [ch] });
       });
+      if (main.classList.contains("vx-drills")) {
+        /* drills page: read the drill list and photo credits, never the round itself (its options would give answers away) */
+        var app = $("#vxApp", main);
+        if (app && $(".vx-dhero", app)) {
+          out.push({ title: "Visual drills", nodes: [$(".vx-dhero", app)] });
+          if ($(".vx-sessions", app)) out.push({ title: "Sessions", nodes: [$(".vx-sessions", app)] });
+          if ($(".vx-credits", app)) out.push({ title: "Photo credits", nodes: [$(".vx-credits", app)] });
+        }
+      }
     }
     out.forEach(function (s, i) {
       s.i = i;
@@ -78,7 +94,7 @@
   }
 
   /* ------------------------------------------------------------------ text for speech */
-  var DROP = "svg,script,style,noscript,button,.lsn-here,.chunknav,a.cite,.self,.quiz-score,.rv-date,.src-n,.mark,.hero-bg,canvas,input,select";
+  var DROP = "svg,script,style,noscript,button,.vx-hint,.vx-slots,.vx-order-actions,.vx-next,.vx-top,.vx-bar,.vx-kind,.lsn-here,.chunknav,a.cite,.self,.quiz-score,.rv-date,.src-n,.mark,.hero-bg,canvas,input,select";
   var BLOCK = "p,li,div,h1,h2,h3,h4,h5,h6,summary,dt,dd,section,article,ul,ol,figcaption,blockquote,aside,tr,figure,details,table";
   var EMOJI = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{2300}-\u{23FF}\u{2190}-\u{21FF}\u{25A0}-\u{25FF}\u{2700}-\u{27BF}\u{3030}\u{FE0F}\u{200D}\u{20E3}]/gu;
 
@@ -143,7 +159,7 @@
       if (b) { var nt = note ? clean0(note.textContent) : ""; b.textContent = "Rated " + clean0(b.textContent) + (nt ? (/^[(,]/.test(nt) ? " " : ", ") : "."); }
       var u = $(".src-u b", li); if (u) u.textContent = "Used for:";
     });
-    $$("details:not([open]):not(.connects) > *:not(summary)", c).forEach(function (x) { x.remove(); });
+    $$("details:not([open]):not(.connects):not(.vx-fold) > *:not(summary)", c).forEach(function (x) { x.remove(); });
     $$(".mnum > span:first-of-type", c).forEach(function (x) { x.appendChild(document.createTextNode(".")); });
     $$(".wd-s", c).forEach(function (x) { x.insertBefore(document.createTextNode(" "), x.firstChild); });
     $$(".wd-t", c).forEach(function (x) { x.appendChild(document.createTextNode(". ")); });
@@ -475,6 +491,7 @@
 
   var lb = $("#listenBtn");
   if (lb) lb.addEventListener("click", function () {
+    if ($("main.vx-drills") && cur < 0) { SECS = collect(); SECS.forEach(function (s, i) { s.i = i; }); }
     if (bar.hidden) { showBar(true); paint(); if (cur < 0) startAt(visibleSection()); else resume(); }
     else if (playing) pause();
     else resume();

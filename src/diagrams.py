@@ -36,7 +36,7 @@ BRAIN = """
   <rect x="0" y="0" width="380" height="290" fill="var(--lobe-f)"/>
   <path d="M172 20C178 70 172 120 180 170L264 170L264 20Z" fill="var(--lobe-p)"/>
   <path d="M264 20C270 80 264 140 268 200L380 200L380 20Z" fill="var(--lobe-o)"/>
-  <path d="M70 200C84 170 104 150 140 148C190 144 240 150 268 168L268 200Z" fill="var(--lobe-t)"/>
+  <path d="M148 196C142 184 144 170 156 164C176 154 196 148 214 146C236 148 252 156 268 166L268 198C236 200 190 202 156 198C150 198 148 197 148 196Z" fill="var(--lobe-t)"/>
  </g>
  <path d="M58 150C40 100 80 42 160 40C240 36 312 70 314 132C316 172 292 192 262 194L122 198C90 198 70 182 58 150Z" fill="none" stroke="var(--ink)" stroke-opacity=".55" stroke-width="2"/>
  <path class="fold" d="M120 70C140 90 128 108 150 120M200 60C210 80 232 84 236 108M95 130C112 138 118 124 136 132M250 96C262 108 280 104 290 122M180 150C190 160 212 160 224 150" fill="none" stroke="var(--ink)" stroke-opacity=".28" stroke-width="2" stroke-linecap="round"/>
@@ -46,7 +46,7 @@ BRAIN = """
  <g class="lbl">
   <path d="M112 90H66"/><text x="4" y="86">Frontal</text><text x="4" y="102" class="sub">plan, act</text>
   <path d="M220 52V26H262"/><text x="266" y="30">Parietal</text><text x="266" y="46" class="sub">body map, space</text>
-  <path d="M300 96H322"/><text x="266" y="118" dx="64">Occipital</text><text x="330" y="134" class="sub">vision</text>
+  <path d="M300 96H322"/><text x="322" y="118">Occipital</text><text x="322" y="134" class="sub">vision</text>
   <path d="M150 170L96 226"/><text x="6" y="244">Temporal</text><text x="6" y="260" class="sub">hearing, memory, faces</text>
   <path d="M300 238V252"/><text x="256" y="268" class="c">Cerebellum</text>
   <path d="M226 252H250"/><text x="186" y="280" class="c">Brainstem</text>

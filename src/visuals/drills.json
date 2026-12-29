@@ -1,0 +1,627 @@
+{
+ "sessions": [
+  {
+   "id": "s1",
+   "title": "Find the part",
+   "blurb": "Tap the right place on the picture."
+  },
+  {
+   "id": "s2",
+   "title": "Pathways and jobs",
+   "blurb": "Put steps in order, or match each sense to its job."
+  },
+  {
+   "id": "s3",
+   "title": "Check the setting",
+   "blurb": "Spot what in the scene could shape behaviour."
+  },
+  {
+   "id": "s4",
+   "title": "Seen or guessed?",
+   "blurb": "Pick the observation, or say when a scene can't settle it."
+  }
+ ],
+ "rounds": [
+  {
+   "id": "r01",
+   "session": "s1",
+   "module": "02",
+   "kind": "created",
+   "type": "tap",
+   "art": "brain",
+   "prompt": "Tap the cerebellum.",
+   "answer": "cerebellum",
+   "labels": {
+    "frontal": "Frontal lobe",
+    "parietal": "Parietal lobe",
+    "occipital": "Occipital lobe",
+    "temporal": "Temporal lobe",
+    "cerebellum": "Cerebellum",
+    "stem": "Brainstem"
+   },
+   "why": "The cerebellum is the smaller, tightly folded structure tucked under the back of the brain, behind the brainstem. It helps smooth and coordinate movement, and does more besides (module 02).",
+   "alt": "Side view of a brain in several colours, front of the head on the left."
+  },
+  {
+   "id": "r02",
+   "session": "s1",
+   "module": "02",
+   "kind": "created",
+   "type": "tap",
+   "art": "brain",
+   "prompt": "Tap the frontal lobe.",
+   "answer": "frontal",
+   "labels": {
+    "frontal": "Frontal lobe",
+    "parietal": "Parietal lobe",
+    "occipital": "Occipital lobe",
+    "temporal": "Temporal lobe",
+    "cerebellum": "Cerebellum",
+    "stem": "Brainstem"
+   },
+   "why": "The frontal lobe is the large area at the front. It is linked with planning, choosing and holding back responses (module 02).",
+   "alt": "Side view of a brain in several colours, front of the head on the left."
+  },
+  {
+   "id": "r03",
+   "session": "s1",
+   "module": "03",
+   "kind": "created",
+   "type": "tap",
+   "art": "stem",
+   "prompt": "Tap the pons.",
+   "answer": "pons",
+   "labels": {
+    "thalamus": "Thalamus",
+    "midbrain": "Midbrain",
+    "pons": "Pons",
+    "medulla": "Medulla",
+    "cord": "Spinal cord",
+    "cerebellum": "Cerebellum"
+   },
+   "why": "The pons is the middle part of the brainstem, and its rounded bulge faces the front. Above it is the midbrain, below it the medulla (module 03).",
+   "alt": "Side view of a stalk-like structure in several colours, with a folded structure behind it."
+  },
+  {
+   "id": "r04",
+   "session": "s1",
+   "module": "04",
+   "kind": "created",
+   "type": "tap",
+   "art": "cord",
+   "prompt": "Tap the root where sensory signals enter the spinal cord.",
+   "answer": "dorsal",
+   "labels": {
+    "dorsal": "Sensory (dorsal) root, at the back",
+    "ventral": "Motor (ventral) root, at the front",
+    "skin": "Skin",
+    "muscle": "Muscle"
+   },
+   "why": "Sensory signals enter through the dorsal root, at the back of the cord (top of this view). Motor commands leave through the ventral root at the front (module 04).",
+   "alt": "Cross-section of the spinal cord, with roots at the top and bottom, skin on the left and muscle on the right."
+  },
+  {
+   "id": "r05",
+   "session": "s1",
+   "module": "02",
+   "kind": "created",
+   "type": "tap",
+   "art": "brain",
+   "prompt": "Tap the lobe that holds the main hearing areas and helps recognise people and objects.",
+   "answer": "temporal",
+   "labels": {
+    "frontal": "Frontal lobe",
+    "parietal": "Parietal lobe",
+    "occipital": "Occipital lobe",
+    "temporal": "Temporal lobe",
+    "cerebellum": "Cerebellum",
+    "stem": "Brainstem"
+   },
+   "why": "The temporal lobe sits low on the side of the brain. It holds the main hearing areas and helps with recognising people and objects (module 02).",
+   "alt": "Side view of a brain in several colours, front of the head on the left."
+  },
+  {
+   "id": "r06",
+   "session": "s2",
+   "module": "04",
+   "kind": "created",
+   "type": "order",
+   "prompt": "A sharp stone underfoot. Put the withdrawal reflex in order, from first to last.",
+   "items": [
+    {
+     "id": "skin",
+     "icon": "skin",
+     "label": "Sharp stone presses on the skin"
+    },
+    {
+     "id": "sensory",
+     "icon": "sensory",
+     "label": "Sensory neuron carries the signal in"
+    },
+    {
+     "id": "cord",
+     "icon": "cord",
+     "label": "Spinal cord passes it on, via local connector cells"
+    },
+    {
+     "id": "motor",
+     "icon": "motor",
+     "label": "Motor neuron carries the command out"
+    },
+    {
+     "id": "muscle",
+     "icon": "muscle",
+     "label": "Muscle pulls the foot away"
+    }
+   ],
+   "answer": [
+    "skin",
+    "sensory",
+    "cord",
+    "motor",
+    "muscle"
+   ],
+   "why": "In a withdrawal reflex the signal goes in through a sensory neuron, is passed on by local connector cells (interneurons) in the spinal cord, and goes out through a motor neuron to the muscle. You only feel it a moment after the foot has moved (module 04)."
+  },
+  {
+   "id": "r07",
+   "session": "s2",
+   "module": "05",
+   "kind": "created",
+   "type": "match",
+   "prompt": "Match each sense to its main job.",
+   "left": [
+    {
+     "id": "prop",
+     "icon": "joint",
+     "label": "Proprioception"
+    },
+    {
+     "id": "vest",
+     "icon": "inner",
+     "label": "Vestibular sense"
+    },
+    {
+     "id": "intero",
+     "icon": "heart",
+     "label": "Interoception"
+    },
+    {
+     "id": "touch",
+     "icon": "hand",
+     "label": "Touch"
+    }
+   ],
+   "right": [
+    {
+     "id": "j-intero",
+     "label": "How the body feels inside, such as heartbeat, breath and hunger"
+    },
+    {
+     "id": "j-touch",
+     "label": "Contact on the skin: pressure, vibration, texture"
+    },
+    {
+     "id": "j-prop",
+     "label": "Where your limbs are and how they move"
+    },
+    {
+     "id": "j-vest",
+     "label": "Head motion, balance and gravity"
+    }
+   ],
+   "answer": {
+    "prop": "j-prop",
+    "vest": "j-vest",
+    "intero": "j-intero",
+    "touch": "j-touch"
+   },
+   "why": "Proprioception tracks limb position, the vestibular sense tracks head motion and balance, interoception tracks the body's inner state, and touch tracks contact on the skin (module 05)."
+  },
+  {
+   "id": "r08",
+   "session": "s2",
+   "module": "01",
+   "kind": "created",
+   "type": "order",
+   "prompt": "Put the three kinds of neuron in the order a signal usually passes through them.",
+   "items": [
+    {
+     "id": "sensory",
+     "icon": "sensory",
+     "label": "Sensory (afferent) neuron: brings information in"
+    },
+    {
+     "id": "inter",
+     "icon": "cord",
+     "label": "Interneuron: processes it in the brain or spinal cord"
+    },
+    {
+     "id": "motor",
+     "icon": "motor",
+     "label": "Motor (efferent) neuron: carries commands out"
+    }
+   ],
+   "answer": [
+    "sensory",
+    "inter",
+    "motor"
+   ],
+   "why": "Sensory neurons bring information in, interneurons process it, and motor neurons carry commands out to muscles and glands (module 01)."
+  },
+  {
+   "id": "r09",
+   "session": "s2",
+   "module": "07",
+   "kind": "created",
+   "type": "order",
+   "prompt": "Follow one foot through a single gait cycle. Put the phases in order, starting from the moment it lands.",
+   "items": [
+    {
+     "id": "land",
+     "icon": "foot-land",
+     "label": "The foot lands"
+    },
+    {
+     "id": "stance",
+     "icon": "foot-stance",
+     "label": "Stance: the foot stays down and takes the weight"
+    },
+    {
+     "id": "off",
+     "icon": "foot-off",
+     "label": "The foot pushes off and lifts"
+    },
+    {
+     "id": "swing",
+     "icon": "foot-swing",
+     "label": "Swing: the foot moves forward through the air"
+    },
+    {
+     "id": "again",
+     "icon": "foot-land",
+     "label": "The same foot lands again"
+    }
+   ],
+   "answer": [
+    "land",
+    "stance",
+    "off",
+    "swing",
+    "again"
+   ],
+   "why": "A gait cycle runs from one landing of a foot to the next landing of the same foot. Stance comes first, then swing. Walking also has brief moments when both feet are down (module 07)."
+  },
+  {
+   "id": "r10",
+   "session": "s2",
+   "module": "03",
+   "kind": "created",
+   "type": "order",
+   "prompt": "Put the parts of the brainstem in order from top to bottom.",
+   "items": [
+    {
+     "id": "midbrain",
+     "icon": "stem-mid",
+     "label": "Midbrain"
+    },
+    {
+     "id": "pons",
+     "icon": "stem-pons",
+     "label": "Pons"
+    },
+    {
+     "id": "medulla",
+     "icon": "stem-med",
+     "label": "Medulla"
+    }
+   ],
+   "answer": [
+    "midbrain",
+    "pons",
+    "medulla"
+   ],
+   "why": "From top to bottom the brainstem is midbrain, pons, then medulla. The medulla joins the spinal cord (module 03)."
+  },
+  {
+   "id": "r11",
+   "session": "s3",
+   "module": "05",
+   "kind": "created",
+   "type": "choice",
+   "image": "drill-noise.webp",
+   "prompt": "What in this setting could make someone lean in close like this?",
+   "options": [
+    {
+     "id": "a",
+     "label": "Noise from the espresso machine and the room"
+    },
+    {
+     "id": "b",
+     "label": "Bright sunlight in their eyes"
+    },
+    {
+     "id": "c",
+     "label": "A cold draught"
+    },
+    {
+     "id": "d",
+     "label": "Nothing in the setting"
+    }
+   ],
+   "answer": "a",
+   "why": "Steam is rising from the espresso machine behind them, and a busy cafe is often loud. Leaning in can simply be a way to hear. It doesn't tell you how either person feels about the other.",
+   "alt": "Two people at a small cafe table, one leaning forward, with a coffee machine and rising steam behind them."
+  },
+  {
+   "id": "r12",
+   "session": "s3",
+   "module": "05",
+   "kind": "photo",
+   "type": "choice",
+   "image": "photo-glare.webp",
+   "prompt": "What in this setting could make it hard to see the faces of the people ahead?",
+   "options": [
+    {
+     "id": "a",
+     "label": "Strong low sun shining into the camera, behind the crowd"
+    },
+    {
+     "id": "b",
+     "label": "Heavy rain"
+    },
+    {
+     "id": "c",
+     "label": "The street is too narrow"
+    },
+    {
+     "id": "d",
+     "label": "Nothing: the light is even"
+    }
+   ],
+   "answer": "a",
+   "why": "The sun is low and shining straight towards the camera, so the people ahead are backlit and their faces fall into shadow. Glare and backlight change what you can see. Bright light also shrinks the pupils (module 03).",
+   "alt": "A crowd of people seen from behind on a city street, with bright sunlight and buses ahead."
+  },
+  {
+   "id": "r13",
+   "session": "s3",
+   "module": "05",
+   "kind": "created",
+   "type": "choice",
+   "image": "drill-cold.webp",
+   "prompt": "What in this setting could explain the hunched shoulders and hands in pockets?",
+   "options": [
+    {
+     "id": "a",
+     "label": "The person is unfriendly"
+    },
+    {
+     "id": "b",
+     "label": "The person is hiding something"
+    },
+    {
+     "id": "c",
+     "label": "Freezing weather: frost on the glass and breath visible in the air"
+    },
+    {
+     "id": "d",
+     "label": "The street is too noisy"
+    }
+   ],
+   "answer": "c",
+   "why": "There is frost on the window and the person's breath shows in the air. Hunching up and tucking hands away are common ways of keeping warm. Posture like this says nothing reliable about mood or honesty.",
+   "alt": "A person in a long coat standing outside a frosted shop window on a winter day."
+  },
+  {
+   "id": "r14",
+   "session": "s3",
+   "module": "07",
+   "kind": "photo",
+   "type": "choice",
+   "image": "photo-roadworks.webp",
+   "prompt": "What in this setting could make it hard to talk with someone standing here?",
+   "options": [
+    {
+     "id": "a",
+     "label": "Roadworks with barriers, and traffic passing close by"
+    },
+    {
+     "id": "b",
+     "label": "Snow on the ground"
+    },
+    {
+     "id": "c",
+     "label": "It is too dark"
+    },
+    {
+     "id": "d",
+     "label": "Nothing: the spot looks quiet"
+    }
+   ],
+   "answer": "a",
+   "why": "The photo shows roadworks with barriers and cones, a worker in hi-vis clothing, and a black cab passing close by. Places like this are often noisy, so people may raise their voices or miss words. Check the setting before reading anything into how someone speaks.",
+   "alt": "A city street with roadwork barriers and cones, a worker in hi-vis clothing, a black taxi passing, and bare trees."
+  },
+  {
+   "id": "r15",
+   "session": "s3",
+   "module": "05",
+   "kind": "photo",
+   "type": "choice",
+   "image": "photo-market.webp",
+   "prompt": "What in this setting could make it hard to hold a conversation here?",
+   "options": [
+    {
+     "id": "a",
+     "label": "It is too dark to see"
+    },
+    {
+     "id": "b",
+     "label": "A crowd under a covered market roof, which is likely to be noisy"
+    },
+    {
+     "id": "c",
+     "label": "Snow on the ground"
+    },
+    {
+     "id": "d",
+     "label": "Nothing: the setting looks quiet"
+    }
+   ],
+   "answer": "b",
+   "why": "The photo shows a crowded covered market. Places like this are often noisy, so people may lean in, raise their voices or miss words. A photo can't prove how loud it was, but the crowd is a fair clue to check.",
+   "alt": "A busy covered market with many people standing and walking between stalls."
+  },
+  {
+   "id": "r16",
+   "session": "s3",
+   "module": "07",
+   "kind": "photo",
+   "type": "choice",
+   "image": "photo-cobbles.webp",
+   "prompt": "If you watched someone walk down this street, what should you take into account?",
+   "options": [
+    {
+     "id": "a",
+     "label": "The uneven cobbles"
+    },
+    {
+     "id": "b",
+     "label": "The colour of the walls"
+    },
+    {
+     "id": "c",
+     "label": "Nothing: the ground doesn't affect walking"
+    },
+    {
+     "id": "d",
+     "label": "The time on the clock"
+    }
+   ],
+   "answer": "a",
+   "why": "The street is paved with uneven cobbles, with grass between some of the stones. People shorten their steps and look down on ground like this. That is about the ground, not their mood or personality (module 07).",
+   "alt": "A street paved with uneven cobblestones between old buildings, with a green car parked at the side."
+  },
+  {
+   "id": "r17",
+   "session": "s4",
+   "module": "05",
+   "kind": "created",
+   "type": "choice",
+   "image": "drill-greet.webp",
+   "prompt": "Which sentence only describes what you can see?",
+   "options": [
+    {
+     "id": "a",
+     "label": "The potter doesn't want to shake hands because they dislike the visitor."
+    },
+    {
+     "id": "b",
+     "label": "The potter is nervous about meeting someone new."
+    },
+    {
+     "id": "c",
+     "label": "The potter's hands are covered in wet clay, and they are held up with the palms open."
+    },
+    {
+     "id": "d",
+     "label": "The potter is hiding how they really feel."
+    }
+   ],
+   "answer": "c",
+   "why": "Only one sentence sticks to what is visible: clay on the hands, and the hands held up. The others guess at feelings or motives that a picture can't show. Start with the description, then ask (module 05).",
+   "alt": "In a pottery studio doorway, a person in an apron faces a visitor, with both hands raised."
+  },
+  {
+   "id": "r18",
+   "session": "s4",
+   "module": "06",
+   "kind": "created",
+   "type": "choice",
+   "image": "drill-quiet.webp",
+   "prompt": "Someone says the person on the right is bored. Does this picture support that?",
+   "options": [
+    {
+     "id": "a",
+     "label": "Yes, their posture shows boredom"
+    },
+    {
+     "id": "b",
+     "label": "Yes, people in bookshops are usually bored"
+    },
+    {
+     "id": "c",
+     "label": "No. You can see someone standing by a shelf, but not how they feel"
+    },
+    {
+     "id": "d",
+     "label": "No, because they are clearly excited"
+    }
+   ],
+   "answer": "c",
+   "why": "The picture shows a quiet bookshop and people standing by the shelves. It doesn't show boredom or excitement. Feelings aren't readable from a single still pose, so the honest answer is that the scene can't settle it.",
+   "alt": "A bright bookshop with tall shelves, a table of books, and two people standing among the shelves."
+  },
+  {
+   "id": "r19",
+   "session": "s4",
+   "module": "05",
+   "kind": "photo",
+   "type": "choice",
+   "image": "photo-window.webp",
+   "prompt": "Which sentence only describes what you can see?",
+   "options": [
+    {
+     "id": "a",
+     "label": "The person is daydreaming about something sad."
+    },
+    {
+     "id": "b",
+     "label": "The person is sitting by a bright window, with one hand near their face."
+    },
+    {
+     "id": "c",
+     "label": "The person is waiting for someone who is late."
+    },
+    {
+     "id": "d",
+     "label": "The person doesn't want to be disturbed."
+    }
+   ],
+   "answer": "b",
+   "why": "The window, the seat and the hand near the face can be seen. Daydreaming, waiting and not wanting company are guesses about thoughts. Notice too that the window is very bright, which can make people squint or shade their eyes.",
+   "alt": "A person sitting at a cafe table next to a large, very bright window."
+  },
+  {
+   "id": "r20",
+   "session": "s4",
+   "module": "07",
+   "kind": "photo",
+   "type": "choice",
+   "image": "photo-snow.webp",
+   "prompt": "Someone says people walking here must be tired because they walk slowly. What does the scene suggest you check first?",
+   "options": [
+    {
+     "id": "a",
+     "label": "Snow and ice on the road, which make people walk more carefully"
+    },
+    {
+     "id": "b",
+     "label": "Nothing, slow walking always means tiredness"
+    },
+    {
+     "id": "c",
+     "label": "The style of the buildings"
+    },
+    {
+     "id": "d",
+     "label": "Whether the people are honest"
+    }
+   ],
+   "answer": "a",
+   "why": "The road and pavements are covered in snow. People often slow down and shorten their steps on slippery ground. Walking speed has many causes, so check the ground, shoes, load and weather before interpreting it (module 07).",
+   "alt": "A snow-covered street with parked cars, bare trees and stone buildings on a grey winter day."
+  }
+ ]
+}

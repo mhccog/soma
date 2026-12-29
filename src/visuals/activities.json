@@ -1,0 +1,325 @@
+{
+ "01": [
+  {
+   "after": "c2",
+   "type": "tap",
+   "art": "body",
+   "prompt": "Tap the part that belongs to the central nervous system.",
+   "answer": "cns",
+   "labels": {
+    "cns": "brain and spinal cord (central nervous system)",
+    "pns": "peripheral nerves",
+    "sym": "sympathetic chain"
+   },
+   "why": "The central nervous system is the brain and spinal cord. The nerves that branch out to the body are the peripheral nervous system (module 01, section 2)."
+  },
+  {
+   "after": "c5",
+   "type": "match",
+   "prompt": "Match each kind of neuron to its job.",
+   "left": [
+    {
+     "id": "sensory",
+     "icon": "sensory",
+     "label": "Sensory neuron"
+    },
+    {
+     "id": "inter",
+     "icon": "cord",
+     "label": "Interneuron"
+    },
+    {
+     "id": "motor",
+     "icon": "motor",
+     "label": "Motor neuron"
+    }
+   ],
+   "right": [
+    {
+     "id": "j-motor",
+     "label": "Carries commands out to muscles and glands"
+    },
+    {
+     "id": "j-sensory",
+     "label": "Brings information in from the body"
+    },
+    {
+     "id": "j-inter",
+     "label": "Processes the signal in the brain or spinal cord"
+    }
+   ],
+   "answer": {
+    "sensory": "j-sensory",
+    "inter": "j-inter",
+    "motor": "j-motor"
+   },
+   "why": "Sensory neurons bring information in, interneurons process it, and motor neurons carry commands out."
+  }
+ ],
+ "02": [
+  {
+   "after": "c2",
+   "type": "tap",
+   "art": "brain",
+   "prompt": "Tap the lobe that holds the main areas for vision.",
+   "answer": "occipital",
+   "labels": {
+    "frontal": "frontal lobe",
+    "parietal": "parietal lobe",
+    "occipital": "occipital lobe",
+    "temporal": "temporal lobe",
+    "cerebellum": "cerebellum",
+    "stem": "brainstem"
+   },
+   "why": "The occipital lobe, at the back of the brain, holds the main areas for vision."
+  },
+  {
+   "after": "c6",
+   "type": "tap",
+   "art": "brain",
+   "prompt": "Tap the brainstem.",
+   "answer": "stem",
+   "labels": {
+    "frontal": "frontal lobe",
+    "parietal": "parietal lobe",
+    "occipital": "occipital lobe",
+    "temporal": "temporal lobe",
+    "cerebellum": "cerebellum",
+    "stem": "brainstem"
+   },
+   "why": "The brainstem is the stalk that runs down from the underside of the brain and joins the spinal cord."
+  }
+ ],
+ "03": [
+  {
+   "after": "c1",
+   "type": "choice",
+   "prompt": "Which part of the brainstem joins the spinal cord?",
+   "options": [
+    {
+     "id": "a",
+     "label": "The midbrain"
+    },
+    {
+     "id": "b",
+     "label": "The pons"
+    },
+    {
+     "id": "c",
+     "label": "The medulla"
+    }
+   ],
+   "answer": "c",
+   "why": "The medulla is the lowest part of the brainstem. It joins the spinal cord."
+  },
+  {
+   "after": "c10",
+   "type": "choice",
+   "image": "drill-glare.webp",
+   "prompt": "What in this setting could change the size of someone's pupils?",
+   "options": [
+    {
+     "id": "a",
+     "label": "The bright light coming through the window"
+    },
+    {
+     "id": "b",
+     "label": "The colour of the table"
+    },
+    {
+     "id": "c",
+     "label": "Nothing in the setting can change pupils"
+    }
+   ],
+   "answer": "a",
+   "why": "Light is the biggest driver of pupil size. Pupils shrink in bright light, so check the light before reading pupils as arousal or effort."
+  }
+ ],
+ "04": [
+  {
+   "after": "c2",
+   "type": "tap",
+   "art": "cord",
+   "prompt": "Tap the root where motor commands leave the spinal cord.",
+   "answer": "ventral",
+   "labels": {
+    "dorsal": "sensory (dorsal) root, at the back",
+    "ventral": "motor (ventral) root, at the front",
+    "skin": "skin",
+    "muscle": "muscle"
+   },
+   "why": "Motor commands leave through the ventral root, at the front of the cord (bottom of this view). Sensory signals enter through the dorsal root at the back."
+  },
+  {
+   "after": "c3",
+   "type": "choice",
+   "prompt": "A hand pulls back from something hot before the person feels the burn. Where is that reflex handled?",
+   "options": [
+    {
+     "id": "a",
+     "label": "In the spinal cord, before the brain catches up"
+    },
+    {
+     "id": "b",
+     "label": "Only after a conscious decision"
+    },
+    {
+     "id": "c",
+     "label": "In the eyes"
+    }
+   ],
+   "answer": "a",
+   "why": "Reflex arcs can be handled inside the spinal cord before the conscious brain registers what happened. That is why a hand can pull back from heat before you feel the burn."
+  }
+ ],
+ "05": [
+  {
+   "after": "c1",
+   "type": "choice",
+   "prompt": "You close your eyes and still know where your hand is. Which sense is doing that?",
+   "options": [
+    {
+     "id": "a",
+     "label": "Proprioception"
+    },
+    {
+     "id": "b",
+     "label": "The vestibular sense"
+    },
+    {
+     "id": "c",
+     "label": "Interoception"
+    }
+   ],
+   "answer": "a",
+   "why": "Proprioception tracks where your limbs are and how they move, even with your eyes closed."
+  },
+  {
+   "after": "c3",
+   "type": "choice",
+   "image": "mod-balance.webp",
+   "prompt": "Which sentence only describes what you can see?",
+   "options": [
+    {
+     "id": "a",
+     "label": "The person is showing off on the beam."
+    },
+    {
+     "id": "b",
+     "label": "The person is balancing on one leg on a narrow beam, with both arms out."
+    },
+    {
+     "id": "c",
+     "label": "The person is nervous about falling."
+    }
+   ],
+   "answer": "b",
+   "why": "Only one sentence sticks to what is visible: one leg on a narrow beam, arms out. The others guess at a feeling or a motive."
+  }
+ ],
+ "06": [
+  {
+   "after": "c1",
+   "type": "order",
+   "prompt": "Put the movement loop in order, starting from the plan.",
+   "items": [
+    {
+     "id": "plan",
+     "icon": "brain",
+     "label": "Motor cortex plans and sends a command"
+    },
+    {
+     "id": "mus",
+     "icon": "muscle",
+     "label": "Brainstem and spinal cord carry it to the muscles"
+    },
+    {
+     "id": "move",
+     "icon": "hand",
+     "label": "The body moves"
+    },
+    {
+     "id": "fb",
+     "icon": "joint",
+     "label": "Sensory feedback reports what happened"
+    }
+   ],
+   "answer": [
+    "plan",
+    "mus",
+    "move",
+    "fb"
+   ],
+   "why": "The motor cortex sends the command, helped by the basal ganglia and cerebellum. It travels through the brainstem and spinal cord to the muscles. Sensory feedback then reports the result, and a forward model predicts it in advance."
+  },
+  {
+   "after": "c10",
+   "type": "choice",
+   "image": "drill-fan.webp",
+   "prompt": "What in this setting could explain the papers lifting off the desk?",
+   "options": [
+    {
+     "id": "a",
+     "label": "The desk fan blowing across the desk"
+    },
+    {
+     "id": "b",
+     "label": "The person is agitated"
+    },
+    {
+     "id": "c",
+     "label": "Nothing in the setting"
+    }
+   ],
+   "answer": "a",
+   "why": "A desk fan is blowing across the desk. Before reading movement or mess as a feeling, rule out everyday causes in the setting."
+  }
+ ],
+ "07": [
+  {
+   "after": "c1",
+   "type": "choice",
+   "prompt": "During the swing phase of a gait cycle, what is the foot doing?",
+   "options": [
+    {
+     "id": "a",
+     "label": "It stays down and takes the weight"
+    },
+    {
+     "id": "b",
+     "label": "It moves forward through the air"
+    },
+    {
+     "id": "c",
+     "label": "It has just landed"
+    }
+   ],
+   "answer": "b",
+   "why": "Swing is the part of the cycle when the foot is off the ground and moving forward. Stance is when it stays down and takes the weight."
+  },
+  {
+   "after": "c11",
+   "type": "choice",
+   "image": "photo-cobbles.webp",
+   "kind": "photo",
+   "prompt": "Which sentence only describes what you can see?",
+   "options": [
+    {
+     "id": "a",
+     "label": "The street is paved with uneven cobbles, and grass grows between some of the stones."
+    },
+    {
+     "id": "b",
+     "label": "Nobody looks after this street, so it must be neglected."
+    },
+    {
+     "id": "c",
+     "label": "The parked car means the street is busy."
+    }
+   ],
+   "answer": "a",
+   "why": "Only one sentence sticks to what is visible: uneven cobbles, with grass between some stones. The others add a judgement the picture does not show.",
+   "alt": "A street paved with uneven cobblestones between old buildings, with a green car parked at the side."
+  }
+ ]
+}

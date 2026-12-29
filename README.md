@@ -40,3 +40,37 @@ assets/             style.css, app.js, icons, og.png (hand-written; icons render
 ```
 
 The module markdown is also the source of truth for the site's content, so edit it there, not in the HTML.
+
+## Visual-first layer
+
+The site has a visual-first layer on top of the normal build. `build.py` still writes the plain pages first, then `src/visuals/visual_build.py` rearranges them: pictures and key points first, longer text folded into "Read the full section", and short tap / order / match / choose activities inside modules 01–07. It also writes `drills.html`.
+
+Set `SOMA_VISUAL=0` to build the plain site with no visual layer.
+
+Nothing in `/workspace/soma` is changed by this layer. Module text still comes from the markdown.
+
+### Files
+```
+src/visuals/visual_build.py   post-build step: home, guide, modules, outlines, drills page
+src/visuals/art.py            drawn anatomy (brain, brainstem, spinal cord) and small icons
+src/visuals/activities.json   in-module "Try it" activities, keyed by module number
+src/visuals/drills.json       the drill rounds and the four sessions
+src/visuals/photo-credits.json  Wikimedia Commons credits for real photos
+src/visuals/media/            compressed WebP pictures used by the site
+assets/visuals.css            styles for the visual layer
+assets/play.js                tap, order, match and choice engine; drill scores in localStorage "soma.visual.v1"
+assets/visuals/               copied from src/visuals/media on each build
+drills.html                   generated
+```
+
+Drill scores use a new key, `soma.visual.v1`. Module progress stays in `soma.v1`, and listen settings stay in `soma.listen.v1`.
+
+The service worker precaches `drills.html`, `assets/visuals.css` and `assets/play.js`. It does not precache the pictures; those are cached when a page asks for them.
+
+### Adding visuals and drills for a new module (08 and later)
+1. Write and link the module as usual, then build. A newly written module gets the visual treatment automatically: its diagram moves up, key points are copied from the 60-second list, and longer explanations fold away. It still builds if you add no activities.
+2. Picture on the home card and at the top of the module: put a WebP in `src/visuals/media/`, then add the module number to `CARD_ART` and `BANNERS` in `src/visuals/visual_build.py`. If you skip this, the home card uses the module's own diagram, or its icon.
+3. "Try it" activities: add a list under the module number in `src/visuals/activities.json`. Each item needs `"after"` set to a chunk id on that page (`c1`, `c2`, ...), a `"type"` (`tap`, `order`, `match` or `choice`), a `"prompt"`, an `"answer"` and a `"why"`. Tap items also need `"art"` (`brain`, `stem`, `cord` or `body`). Choice items can name an `"image"` from `src/visuals/media/`.
+4. Drills: add rounds to `"rounds"` in `src/visuals/drills.json` and put each round in a session. Keep headings, alt text and labels from naming the answer. Do not ask what a real photographed person feels, and do not treat a posture as a lie or a mood.
+5. If you add a real photo, use an openly licensed file and add its credit to `src/visuals/photo-credits.json`.
+6. Rebuild and check the page at phone width. Anatomy should stay drawn SVG, not a generated picture.
